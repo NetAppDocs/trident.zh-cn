@@ -19,7 +19,7 @@ Trident 是由 NetApp 维护的一个受全面支持的开源项目。它旨在�
 [[what-is-trident]]
 == 什么是Trident？
 
-Netapp Trident 支持在公共云或本地所有流行 NetApp 存储平台上使用和管理存储资源，包括本地 ONTAP 集群（AFF、FAS 和 ASA）、ONTAP Select、Cloud Volumes ONTAP、Element 软件（NetApp HCI、SolidFire）、Azure NetApp Files、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes。
+Netapp Trident 支持在公共云或本地的所有主流 NetApp 存储平台上使用和管理存储资源，包括本地 ONTAP 集群（AFF、FAS 和 ASA）、ONTAP Select、Cloud Volumes ONTAP、Element 软件（SolidFire）、Azure NetApp Files、Amazon FSx for NetApp ONTAP 和 Google Cloud NetApp Volumes。
 
 Trident是一款与本机集成的符合容器存储接口(CI)的动态存储流程编排程序link:https://kubernetes.io/["Kubernetes"^]。Trident在集群中的每个工作节点上作为一个控制器Pod加一个节点Pod运行。有关详细信息、请参见 link:../trident-get-started/architecture.html["Trident架构"] 。
 
@@ -72,14 +72,6 @@ link:https://bluexp.netapp.com/google-cloud-netapp-volumes?utm_source=GitHub&utm
 [%collapsible]
 ====
 https://www.netapp.com/data-management/element-software/["Element"^] 通过保证性能并简化存储占用空间，使存储管理员能够整合工作负载。
-
-====
-.NetApp HCI
-[%collapsible]
-====
-link:https://docs.netapp.com/us-en/hci/docs/concept_hci_product_overview.html["NetApp HCI"^] 通过自动化执行日常任务并使基础架构管理员能够专注于更重要的功能，简化数据中心的管理和扩展。
-
-Trident 可以直接在底层 NetApp HCI 存储平台上为容器化应用程序配置和管理存储设备。
 
 ====
 .NetApp ONTAP

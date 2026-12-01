@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-get-started/k8s-netapp.html 
-keywords: kubernetes, netapp storage, ontap, cloud volumes ontap, santricity, element software, netapp hci, anf, azure netapp files, aws, amazon fsx 
+keywords: kubernetes, netapp storage, ontap, cloud volumes ontap, santricity, element software, anf, azure netapp files, aws, amazon fsx 
 summary: NetApp 存储产品组合可与 Kubernetes 集群的许多不同方面相集成，从而提供高级数据管理功能，从而增强 Kubernetes 部署的功能，功能，性能和可用性。 
 ---
 = Trident 和 Kubernetes 与 NetApp 产品的集成
@@ -51,15 +51,6 @@ https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html["适用
 == Element 软件
 
 https://www.netapp.com/data-management/element-software/["Element"^] 通过保证性能并简化存储占用空间，使存储管理员能够整合工作负载。Element 与 API 相结合，可实现存储管理各个方面的自动化，可帮助存储管理员事半功倍。
-
-
-
-[[netapp-hci]]
-== NetApp HCI
-
-https://www.netapp.com/virtual-desktop-infrastructure/netapp-hci/["NetApp HCI"^] 通过自动化执行日常任务并使基础架构管理员能够专注于更重要的功能，简化数据中心的管理和扩展。
-
-Trident 完全支持 NetApp HCI 。Trident 可以直接在底层 NetApp HCI 存储平台上为容器化应用程序配置和管理存储设备。
 
 
 

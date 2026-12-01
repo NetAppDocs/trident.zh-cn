@@ -326,12 +326,6 @@ NOTE: 具有增强型 CSI 配置程序的 Trident 支持使用 CHAP 身份验证
 * https://www.netapp.com/pdf.html?item=/media/10507-tr4639.pdf["配置适用于 Linux 的 SolidFire"^]
 
 
-* NetApp HCI *
-
-* https://docs.netapp.com/us-en/hci/docs/hci_prereqs_overview.html["NetApp HCI 部署前提条件"^]
-* https://docs.netapp.com/us-en/hci/docs/concept_nde_access_overview.html["访问 NetApp 部署引擎"^]
-
-
 * 应用程序最佳实践信息 *
 
 * https://docs.netapp.com/us-en/ontap-apps-dbs/mysql/mysql-overview.html["基于 ONTAP 的 MySQL 最佳实践"^]

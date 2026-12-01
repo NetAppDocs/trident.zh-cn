@@ -445,7 +445,7 @@ trident_lun_pool_xyz_randomstring/lun0
 [[element]]
 === Element
 
-Trident支持使用驱动程序导入NetApp Element软件和NetApp HCI卷 `solidfire-san`。
+Trident 支持使用  `solidfire-san` 驱动程序导入 Element 软件卷。
 
 
 NOTE: Element 驱动程序支持重复的卷名称。但是、如果存在重复的卷名称、Trident将返回错误。作为临时解决策、克隆卷、提供唯一的卷名称并导入克隆的卷。

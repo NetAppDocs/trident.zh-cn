@@ -19,6 +19,31 @@ WARNING: 安装程序 zip 文件中提供的 `tridentctl` 二进制文件是经�
 
 
 
+[[whats-new-in-26-10-2]]
+== 26.10.2 中的新增功能
+
+了解 NetApp Trident 和 Trident Protect 的新功能，包括增强功能、修复和弃用。
+
+
+
+[[trident]]
+=== Trident
+
+
+
+==== 修复
+
+* *Kubernetes*：
++
+** 修复了并发 `NodePublish`调用导致的崩溃。
+** 修复了在后端初始化期间仅发现可能的 SVM 数据 LIF 的子集，从而影响后续 iSCSI 卷挂载的问题。
+** 修复了卷克隆元数据，使 TridentVolume 在同一后端跨 StorageClasses 克隆时（包括启用并发时）能够记录请求的 StorageClass 和 AccessMode（Issue link:https://github.com/NetApp/trident/issues/1162["#1162"]）。
+
+
+
+
+
+
 [[whats-new-in-26-10-1]]
 == 26.10.1 中的新增功能
 

@@ -34,10 +34,10 @@ Trident支持对ONTAP SAN工作负载进行基于CHAP的身份验证(使用 `ont
 
 
 
-[[use-chap-authentication-with-netapp-hci-and-solidfire-backends]]
-== 对 NetApp HCI 和 SolidFire 后端使用 CHAP 身份验证
+[[use-chap-authentication-with-element-software-solidfire-backends]]
+== 将 CHAP 身份验证与 Element 软件（SolidFire）后端一起使用
 
-NetApp 建议部署双向 CHAP ，以确保主机与 NetApp HCI 和 SolidFire 后端之间的身份验证。Trident使用一个机密对象、其中每个租户包含两个CHAP密码。安装Trident后、它会管理CHAP密钥、并将其存储在相应PV的CR对象中 `tridentvolume`。创建PV时、Trident会使用CHAP密码启动iSCSI会话并通过CHAP与NetApp HCI和SolidFire系统进行通信。
+NetApp 建议部署双向 CHAP，以确保主机和 Element 软件后端之间的身份验证。Trident 使用一个机密对象，其中每个租户包含两个 CHAP 密码。安装 Trident 后，它会管理 CHAP 机密并将其存储在相应 PV 的 `tridentvolume` CR 对象中。创建 PV 时，Trident 使用 CHAP 机密来启动 iSCSI 会话，并通过 CHAP 与 Element 系统进行通信。
 
 
 NOTE: Trident创建的卷不与任何卷访问组关联。

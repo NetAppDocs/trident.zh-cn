@@ -515,7 +515,7 @@ NOTE: Docker Swarm目前不支持此 `ontap-nas-economy`驱动程序、因为Doc
 [[element-software-configuration]]
 == Element 软件配置
 
-除了全局配置值之外，在使用 Element 软件（ NetApp HCI/SolidFire ）时，还可以使用这些选项。
+除了全局配置值之外，使用 Element 软件（SolidFire）时，还可以使用这些选项。
 
 [cols="3*"]
 |===

@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: trident-use/element.html 
-keywords: trident backend, solidfire, netapp hci, drivers, access modes, rwo, rwx, rwp, rwop, file system 
+keywords: trident backend, solidfire, element software, drivers, access modes, rwo, rwx, rwp, rwop, file system 
 summary: 了解如何在 Trident 安装中创建和使用 Element 后端。 
 ---
-= 配置 NetApp HCI 或 SolidFire 后端
+= 配置 Element 软件后端
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
@@ -12,7 +12,7 @@ summary: 了解如何在 Trident 安装中创建和使用 Element 后端。
 
 
 [role="lead"]
-了解如何在Trident安装中创建和使用Element后端。
+了解如何在 Trident 安装中创建和使用 Element 软件后端，包括受支持的 SolidFire 集群。
 
 
 
@@ -57,7 +57,7 @@ Rwo、RWO1.
 在创建Element后端之前、您需要满足以下要求。
 
 * 运行 Element 软件的受支持存储系统。
-* NetApp HCI/SolidFire 集群管理员或租户用户的凭据，可用于管理卷。
+* 可以管理卷的 SolidFire 集群管理员或租户用户的凭据。
 * 所有 Kubernetes 工作节点都应安装适当的 iSCSI 工具。请参见 link:../trident-use/worker-node-prep.html["工作节点准备信息"]。
 
 

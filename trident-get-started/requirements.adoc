@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-get-started/requirements.html 
-keywords: trident requirements, supported front ends, supported backends, kubernetes cluster, cluster requirements, version requirements, supported versions, host configuration, host os, system configuration, host operating system, fsx, ports, csi, images, orchestrators, storage systems, feature, kubernetes 
+keywords: trident requirements, supported front ends, supported backends, kubernetes cluster, cluster requirements, version requirements, supported versions, host configuration, host os, system configuration, host operating system, fsx, ports, csi, images, orchestrators, storage systems, element software, solidfire, feature, kubernetes 
 summary: 在安装Trident之前、您应查看这些常规系统要求。特定后端可能有其他要求。 
 ---
 = Trident要求
@@ -81,7 +81,7 @@ WARNING: 在将安装了Trident的Kubernetes集群从1.25升级到1.26或更高�
 * Google Cloud NetApp卷
 * NetApp 全 SAN 阵列（ ASA ）
 * 在NetApp完全或有限支持下运行ONTAP版本的本地FAS、 AFF或ASA r2（iSCSI、NVMe/TCP 和 FC）。看 link:https://mysupport.netapp.com/site/info/version-support["软件版本支持"]。
-* NetApp HCI/ Element软件11或更高版本
+* Element 软件 11 或更高版本，包括 SolidFire（支持至 2028 年 10 月）
 
 
 
@@ -288,8 +288,8 @@ link:../trident-reference/ports.html["Trident端口"]
 
 
 
-[[container-images-required-for-trident-26-10-1]]
-=== Trident 26.10.1 所需的容器镜像
+[[container-images-required-for-trident-26-10-2]]
+=== Trident 26.10.2 所需的容器镜像
 
 [cols="2"]
 |===
@@ -297,9 +297,9 @@ link:../trident-reference/ports.html["Trident端口"]
 
 
 | v1.37.0  a| 
-* docker.io/netapp/trident:26.10.1
+* docker.io/netapp/trident:26.10.2
 * docker.io/netapp/trident-autosupport:26.10
-* docker.io/netapp/trident-operator:26.10.1（可选）
+* docker.io/netapp/trident-operator:26.10.2 （可选）
 * registry.k8s.io/sig-storage/csi-attacher:v4.11.0
 * registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.17.0
 * registry.k8s.io/sig-storage/csi-provisioner:v6.3.0

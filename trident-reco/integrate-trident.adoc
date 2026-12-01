@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-reco/integrate-trident.html 
-keywords: kubernetes, clusters, nodes, components, master, compute, fsx, flexgroup, flexvolume, solidfire, hci, virtual pool 
+keywords: kubernetes, clusters, nodes, components, master, compute, fsx, flexgroup, flexvolume, solidfire, virtual pool 
 summary: Kubernetes 集群通常由两种类型的节点组成，每种节点负责不同的功能方面。 
 ---
 = 将 Trident 与 Kubernetes 集成
@@ -94,10 +94,10 @@ Cloud Volumes ONTAP 可为各种使用情形提供数据控制以及企业级存
 
 
 
-[[netapp-hcisolidfire-backend-drivers]]
-=== NetApp HCI/SolidFire后端驱动程序
+[[element-software-backend-drivers]]
+=== Element 软件后端驱动程序
 
-与 NetApp HCI/SolidFire 平台结合使用的 `solidfire-san` 驱动程序可帮助管理员根据 QoS 限制为 Trident 配置 Element 后端。如果您希望设计后端，以便为 Trident 配置的卷设置特定的 QoS 限制，请在后端文件中使用 `type` 参数。管理员还可以使用 `limitVolumeSize` 参数限制可在存储上创建的卷大小。目前， `solidfire-san` 驱动程序不支持卷大小调整和卷复制等 Element 存储功能。这些操作应通过 Element Software Web UI 手动完成。
+ `solidfire-san` 驱动程序可帮助管理员根据 QoS 限制为 Trident 配置 Element 后端。如果您想设计后端以为 Trident 配置的卷设置特定的 QoS 限制，请使用后端文件中的  `type` 参数。管理员还可以使用  `limitVolumeSize` 参数限制可以在存储上创建的卷大小。目前， `solidfire-san` 驱动程序不支持调整卷大小和卷复制等 Element 存储功能。这些操作应通过 Element Software Web UI 手动完成。
 
 [cols="20,10,10,10,10,10,10,10"]
 |===
@@ -183,7 +183,7 @@ Trident 支持用于 NAS 工作负载的 `google-cloud-netapp-volumes`驱动程�
 [[virtual-pool-design]]
 == 虚拟池设计
 
-创建后端时，通常可以指定一组参数。管理员无法创建具有相同存储凭据和不同参数集的另一个后端。随着虚拟池的引入，这个问题得到了缓解。虚拟池是在后端和 Kubernetes 存储类之间引入的级别抽象，以便管理员可以定义参数以及可以通过 Kubernetes 存储类作为选择器引用的标签，以与后端无关的方式。可以使用Trident为所有受支持的NetApp后端定义虚拟池。该列表包括SolidFire/ NetApp HCI、 ONTAP以及Azure NetApp Files。
+在创建后端时，通常可以指定一组参数。管理员无法使用相同的存储凭据和不同的参数集创建另一个后端。随着虚拟池的引入，这一问题得到了缓解。虚拟池是在后端和 Kubernetes 存储类之间引入的一个抽象层，这样管理员就可以定义参数以及标签，这些标签可以通过 Kubernetes 存储类作为选择器以与后端无关的方式进行引用。可以为 Trident 支持的所有 NetApp 后端定义虚拟池。该列表包括 SolidFire、ONTAP 以及 Azure NetApp Files。
 
 
 NOTE: 定义虚拟池时、建议不要尝试在后端定义中重新排列现有虚拟池的顺序。此外，建议不要编辑 / 修改现有虚拟池的属性，而是定义新的虚拟池。
@@ -277,7 +277,7 @@ Trident 还支持从卷快照创建 PersistentVolumes 。为此、只需创建�
 [[expand-volumes]]
 === 展开卷
 
-Trident支持调整 NFS、iSCSI 和 FC PV 的大小。这样用户就可以直接通过 Kubernetes 层调整卷的大小。所有主流NetApp存储平台（包括ONTAP）和SolidFire/ NetApp HCI后端均可进行卷扩展。为了便于日后扩展，请设置 `allowVolumeExpansion`到 `true`在与该卷关联的 StorageClass 中。每当需要调整持久卷的大小时，请编辑以下内容： `spec.resources.requests.storage`在持久卷声明中添加对所需卷大小的注释。Trident会自动处理存储集群上卷的大小调整。
+Trident 支持调整 NFS、iSCSI 和 FC PV 的大小。这使用户能够直接通过 Kubernetes 层调整其卷的大小。所有主要 NetApp 存储平台（包括 ONTAP 和 SolidFire 后端）都支持卷扩展。为了允许以后进行扩展，请在与卷关联的 StorageClass 中将 `allowVolumeExpansion`设置为 `true`。每当需要调整持久卷的大小时，请将持久卷声明中的 `spec.resources.requests.storage`注释编辑为所需的卷大小。Trident 将自动负责调整存储集群上的卷大小。
 
 
 
@@ -286,7 +286,7 @@ Trident支持调整 NFS、iSCSI 和 FC PV 的大小。这样用户就可以直�
 
 卷导入功能允许将现有存储卷导入 Kubernetes 环境。目前这得到了以下方面的支持： `ontap-nas` ， `ontap-nas-flexgroup` ， `solidfire-san` ， 和 `azure-netapp-files`司机。将现有应用程序移植到 Kubernetes 或灾难恢复场景中，此功能非常有用。
 
-使用ONTAP和驱动程序时 `solidfire-san`、请使用命令 `tridentctl import volume <backend-name> <volume-name> -f /path/pvc.yaml`将现有卷导入到要由Trident管理的Kubnetes中。导入卷命令中使用的 PVC YAML 或 JSON 文件指向将 Trident 标识为配置程序的存储类。使用 NetApp HCI/SolidFire 后端时，请确保卷名称是唯一的。如果卷名称重复，请将卷克隆为唯一名称，以便卷导入功能可以区分它们。
+使用 ONTAP 和 `solidfire-san`驱动程序时，请使用命令 `tridentctl import volume <backend-name> <volume-name> -f /path/pvc.yaml`将现有卷导入到 Kubernetes 中，以便由 Trident 进行管理。import volume 命令中使用的 PVC YAML 或 JSON 文件指向将 Trident 标识为配置程序的存储类。使用 SolidFire 后端时，请确保卷名是唯一的。如果卷名重复，请将该卷克隆为唯一的名称，以便卷导入功能可以区分它们。
 
 如果 `azure-netapp-files`驱动程序已启用，请使用该命令 `tridentctl import volume <backend-name> <volume path> -f /path/pvc.yaml`将卷导入 Kubernetes 以便由Trident管理。这样就确保了卷号的唯一性。
 

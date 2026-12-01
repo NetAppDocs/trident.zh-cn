@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: trident-use/backends.html 
-keywords: backends, storage system, anf, element, hci, solidfire, ontap, aff, fas, ontap select, configure backends, fsx 
+keywords: backends, storage system, anf, element, solidfire, ontap, aff, fas, ontap select, configure backends, fsx 
 summary: 后端用于定义Trident与存储系统之间的关系。它会告诉Trident如何与该存储系统通信、以及Trident如何从该存储系统配置卷。 
 ---
 = 配置 Trident 后端
@@ -18,7 +18,7 @@ Trident会自动从满足存储类定义的要求的后端提供存储池。了�
 
 * link:anf.html["配置 Azure NetApp Files 后端"^]
 * link:gcnv.html["配置Google Cloud NetApp卷后端"^]
-* link:element.html["配置 NetApp HCI 或 SolidFire 后端"^]
+* link:element.html["配置 Element 软件后端"^]
 * link:ontap-nas.html["使用 ONTAP 或 Cloud Volumes ONTAP NAS 驱动程序配置后端"^]
 * link:ontap-san.html["使用 ONTAP 或 Cloud Volumes ONTAP SAN 驱动程序配置后端"^]
 * link:trident-fsx.html["将Trident与Amazon FSx for NetApp ONTAP结合使用"^]
