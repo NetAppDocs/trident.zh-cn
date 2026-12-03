@@ -9,8 +9,9 @@ entries:
 - title: 升级或卸载 Trident
   url: "/trident-docker/upgrade-uninstall-docker.html"
 - title: 使用卷
-  url: "/trident-docker/volumes-docker.html"
   entries:
+  - title: 概述
+    url: "/trident-docker/volumes-docker.html"
   - title: 驱动程序专用的卷选项
     url: "/trident-docker/volume-driver-options.html"
 - title: 收集日志
