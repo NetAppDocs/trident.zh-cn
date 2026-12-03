@@ -67,6 +67,18 @@ WARNING: 安装程序 zip 文件中提供的 `tridentctl` 二进制文件是经�
 
 
 
+[[trident-protect]]
+=== Trident保护
+
+
+
+==== 修复
+
+* 修复了 AppMirrorRelationship (AMR) 清理操作会删除应用程序 `resourceFilter`所排除资源的问题。当 AMR 在故障转移后被设置回 `Established`时，会发生这种情况。清理操作现在遵循 `resourceFilter`。
+
+
+
+
 [[whats-new-in-26-10]]
 == 26.10 中的新增功能
 

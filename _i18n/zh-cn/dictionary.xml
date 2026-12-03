@@ -7939,4 +7939,5 @@ SMB</block>
   <block id="b4e637a382f78a232085108a708c0b24" category="paragraph">了解如何在 Trident 安装中创建和使用 Element 软件后端，包括受支持的 SolidFire 集群。</block>
   <block id="f23c6ad72073b1fbdb81369efd48d5c8" category="list-text">可以管理卷的 SolidFire 集群管理员或租户用户的凭据。</block>
   <block id="818e47f750a8aace5687ac60e608e5d4" category="paragraph">Trident 支持使用 <block ref="c0d2a793e71b152662b3e8cd2da00620" prefix=" " category="inline-code"></block> 驱动程序导入 Element 软件卷。</block>
+  <block id="6560f460feb70e989858da1971306ab4" category="list-text">修复了 AppMirrorRelationship (AMR) 清理操作会删除应用程序<block ref="a25777d0a6883efb33950a7cd7a8f9b9" prefix=" " category="inline-code"></block>所排除资源的问题。当 AMR 在故障转移后被设置回<block ref="072f9734fceb02f516b50d4174ac0f18" prefix=" " category="inline-code"></block>时，会发生这种情况。清理操作现在遵循<block ref="a25777d0a6883efb33950a7cd7a8f9b9" prefix=" " category="inline-code"></block>。</block>
 </blocks>
