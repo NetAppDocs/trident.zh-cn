@@ -112,8 +112,6 @@
   <block id="0e72be2e13bf8a2ff8078d3435e5aa7c" category="cell">介质^1^</block>
   <block id="b45cffe084dd3d20d928bee85e7b0f21" category="cell">string</block>
   <block id="9ccd7f94313a98beb95801927907a0ab" category="cell">HDD ，混合， SSD</block>
-  <block id="9bf3032f6854fb376cd8e3e92e11b077" category="cell">Pool 包含此类型的介质；混合表示两者</block>
-  <block id="5c79c761bae4c27e96c04e54d1da1e91" category="cell">指定的介质类型</block>
   <block id="c9cb5e737e2746339fd0b462332c8740" category="cell">ontap-nas ， ontap-nas-economy. ontap-nas-flexgroup ， ontap-san ， solidfire-san</block>
   <block id="b713baf75bcf13859037b5274d27d4b8" category="cell">配置类型</block>
   <block id="6026fbd9abd05590949de220154e3262" category="cell">精简，厚</block>
@@ -699,20 +697,15 @@
   <block id="a7fe005c9f49619f4438aac8932fb361" category="paragraph">您可以通过更新 `backend.json` 文件中的 CHAP 参数来更新 CHAP 凭据。这需要更新 CHAP 密码并使用 `tridentctl update` 命令反映这些更改。</block>
   <block id="ef81b740be2293b7e3c41047afe98764" category="cell">"100 克 "</block>
   <block id="15d79b565b148caa23e6f2b53813413d" category="section-title">展开 iSCSI 卷</block>
-  <block id="0b981ab19df55a28a02578aa5f326db8" category="paragraph">您可以使用 CSI 配置程序扩展 iSCSI 永久性卷（ PV ）。</block>
   <block id="f8f338469c62eb8604f5304af08466ba" category="admonition">iSCSI 卷扩展受 `ontap-san` ， `ontap-san-economy` ， `solidfire-san` 驱动程序支持，需要 Kubernetes 1.16 及更高版本。</block>
   <block id="fe9ee1935ea7894fe4fd2f600993cd7d" category="section-title">第 1 步：配置 StorageClass 以支持卷扩展</block>
   <block id="c83b8171dcc233263cf7eeaef8da6a4d" category="paragraph">对于已存在的 StorageClass ，请对其进行编辑，使其包含 `allowVolumeExpansion` 参数。</block>
   <block id="59973fd7be015512b53fe121a13d5580" category="section-title">第 2 步：使用您创建的 StorageClass 创建 PVC</block>
   <block id="8dacc1d7fdb5bfd3f8a4daedf3ccdd88" category="section-title">第 3 步：定义连接 PVC 的 POD</block>
   <block id="85f5dec267aa48cff82ccaf993019e6d" category="paragraph">在此示例中，创建了一个使用 `san-PVC` 的 Pod 。</block>
-  <block id="ebae1958b6002fb43077a474d845284c" category="section-title">第 4 步：展开 PV</block>
-  <block id="63188b171689bcd93b1ca818b3a2ab9c" category="paragraph">要将已创建的 PV 从 1Gi 调整为 2Gi ，请编辑 PVC 定义并将 `sPec.resources.requests.storage` 更新为 2Gi 。</block>
   <block id="eabf614ed44fe1c3e78cb2300949eb63" category="section-title">第 5 步：验证扩展</block>
   <block id="75b8249751a8ea5869a0b5a8e465efc1" category="section-title">展开 NFS 卷</block>
-  <block id="578f10bb7cad2abad1cbbcb9a9a732f9" category="paragraph">要调整 NFS PV 的大小，管理员首先需要将 `allowVolumeExpansion` 字段设置为 `true` 来配置存储类以允许卷扩展：</block>
   <block id="27b4a9ed8609e35526601aa8d8be1ab9" category="paragraph">如果您已创建没有此选项的存储类，则只需使用 `kubectl edit storageclass` 编辑现有存储类即可进行卷扩展。</block>
-  <block id="3b16cea25bd4a9aaf5a9c3dcc13ea7eb" category="section-title">第 3 步：展开 PV</block>
   <block id="4a59ce1bc63fd7e6333968fb4bbd9d45" category="section-title">第 4 步：验证扩展</block>
   <block id="5f48c343984786005c9830d96c6fca87" category="doc">导入卷</block>
   <block id="76057e180d7b3edcebaa935c7ccab687" category="paragraph">PVC 和 PV 中会添加一个标注，用于指示卷已导入以及 PVC 和 PV 是否已管理。不应修改或删除此标注。</block>
@@ -2199,7 +2192,6 @@ SMB</block>
   <block id="d9ab9b10b2101546e16eeab0b981d10c" category="paragraph">或者、您也可以进行编辑<block ref="9a35c6080acd99f860d0c669b1a980f9" prefix=" " category="inline-code"></block> 安装程序随附的文件、然后进行替换<block ref="9c9a0798e59f3f4d7b08e45faef1e131" prefix=" " category="inline-code"></block> 和存储驱动程序名称。</block>
   <block id="ff87ac5778183437377f5f963a3dccac" category="paragraph">编辑StorageClass定义以设置<block ref="6add71a247c8f4513060920be14857bc" prefix=" " category="inline-code"></block> 字段设置为<block ref="b326b5062b2f0e69046810717534cb09" prefix=" " category="inline-code"></block>。</block>
   <block id="efe0663b3e4eed08a4a1b30c3f3a2aac" category="paragraph">编辑PVC定义并更新<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block> 以反映新需要的大小、该大小必须大于原始大小。</block>
-  <block id="9d384cd22f1c9bc6a23136fe35d2a51c" category="paragraph">将PV连接到POD以调整大小。调整 iSCSI PV 大小时，有两种情况：</block>
   <block id="a22a8450047f7b7aea2c76b348f6ba43" category="summary">您可以查看现有存储类、设置默认存储类、确定存储类后端以及删除存储类。</block>
   <block id="e372af4ebeb99af557aa13609f47f47c" category="admonition">集群中一次只能有一个默认存储类。Kubernetes 在技术上不会阻止您拥有多个存储类，但其行为就像根本没有默认存储类一样。</block>
   <block id="c1ec7161e63fe862aeb30466f8f3f3b8" category="paragraph">要使用快照、您必须具有外部快照控制器和自定义资源定义(CRD)。这是Kubernetes流程编排程序(例如：Kubeadm、GKE、OpenShift)的职责。</block>
@@ -2984,7 +2976,6 @@ SMB</block>
   <block id="1e441e2a6ea2842643d9b8f88e32aebf" category="paragraph"><block ref="1e441e2a6ea2842643d9b8f88e32aebf" category="inline-link-macro-rx"></block></block>
   <block id="d2196853cebe173567df4b864e4816f7" category="paragraph"><block ref="d2196853cebe173567df4b864e4816f7" category="inline-link-macro-rx"></block></block>
   <block id="9cc21385e3a5bbf0e140948125e39e4c" category="paragraph">我们的上有一个由容器用户(包括Trident开发人员)组成的活跃公共社区<block ref="6130664377fa14615bb1abd5257e9714" category="inline-link-macro-rx"></block>。这是一个很好的地方，可以提出有关项目的一般问题，并与志同道合的同行讨论相关主题。</block>
-  <block id="b27fcb3adc5d56564559e3f24a9659c8" category="paragraph">要获得有关Trident的帮助，请使用创建支持包<block ref="1d41e2024c69110ad6054ffc785ca8e0" prefix=" " category="inline-code"></block>并将其发送到<block ref="da34ca64df3f236a423516102d4096c2" prefix=" " category="inline-code"></block>。</block>
   <block id="40d95260a6bcacc40a23df4576b97ec8" category="inline-link-macro">Trident博客</block>
   <block id="e476cbfc1ce1aee033e17376d6942cf3" category="paragraph">您可以在每个版本的notices文件中查看适用于Trident的NetApp软件中使用的第三方版权和许可证，网址为<block ref="4a3c8c5a408c6db1c44c04391a8a0a2f" category="inline-link-rx"></block>。</block>
   <block id="52eb48d8202a6d184f86997bcbd937cf" category="summary">Trident中的配置分为两个主要阶段。第一阶段会将存储类与一组合适的后端存储池相关联，并在配置之前进行必要的准备。第二阶段包括卷创建本身、需要从与待定卷的存储类关联的存储池中选择一个存储池。</block>
@@ -3438,7 +3429,6 @@ SMB</block>
   <block id="729d88792170d42963cf63b9e9606321" category="list-text"><block ref="729d88792170d42963cf63b9e9606321" category="inline-link-macro-rx"></block></block>
   <block id="68a131c3971c1c8532edfb16be1b2903" category="summary">您可以设计一个Kubnetes存储类文件并创建存储类、以指示Trident如何配置卷。</block>
   <block id="e093f3bc5e5c7d5965cb1bf67aeee4c6" category="paragraph">配置Kubnetes StorageClass对象并创建存储类、以指示Trident如何配置卷。</block>
-  <block id="cc11289855049780fd7db136e693d82e" category="paragraph"><block ref="da3f7f170e13df7f56e057fc4226aa85" category="inline-link-rx"></block>将Trident标识为用于该类的配置程序、并指示Trident如何配置卷。例如：</block>
   <block id="cfcd78d3f3ec6bdd1da5051dc5fbad51" category="paragraph">有关存储类如何与和参数交互以控制Trident如何配置卷的详细信息<block ref="2b3f8e4d49589c4452db0a07d619d824" prefix=" " category="inline-code"></block>、请参见<block ref="879ce943b486ecaae1c4cb96b01133e9" category="inline-link-macro-rx"></block>。</block>
   <block id="060364df9713326935c57a6702c9084c" category="list-text">现在，Kubernetes和Trident中都应显示一个*BASIC－Csi*存储类，并且Trident应已发现后端的池。</block>
   <block id="45ae9b184f3067c00f4a660edac67a17" category="paragraph">Trident提供<block ref="78512e06e40b1d6e7b22821168623dd6" category="inline-link-rx"></block>。</block>
@@ -3610,7 +3600,6 @@ SMB</block>
   <block id="f61e7737805bc6c31f70cc744f0be580" category="paragraph">您可以完全删除Trident和所有创建的CRD以及关联的自定义资源。</block>
   <block id="bf33d5f4492b83e480e02a87c13bea8f" category="admonition">此操作无法撤消。除非您需要全新安装Trident、否则请勿执行此操作。要卸载Trident而不删除CRD，请参阅<block ref="09e567d3102352bdd3a5975f49a136db" category="inline-link-macro-rx"></block>。</block>
   <block id="7e8fc4df4a520d5e63be7a3cceaf49b6" category="paragraph">要使用Trident运算符卸载Trident并完全删除CRD、请执行以下操作：</block>
-  <block id="48402172a8740f09fa3a5295a3c776f2" category="paragraph">要使用Helm卸载Trident并完全删除CRD、请执行以下操作：</block>
   <block id="fca562606bcefc58d4a718783c1b96d2" category="paragraph">使用卸载Trident后完全删除CRD<block ref="c67fd1b99934afa248dfeb285a9a4191" prefix=" " category="inline-code"></block></block>
   <block id="4432cfcacafa1abcedd4043a54b77f9f" category="paragraph">假设您已将Trident托管命名空间(NVMe永久性卷)连接到Pod。如果直接从ONTAP后端删除命名空间、则取消暂存过程会在您尝试删除Pod后停滞。此情形不会影响Kubornetes集群或其他功能。</block>
   <block id="65edeac74973a1ff99e0e74473ca1ac5" category="sidebar">Trident是由NetApp维护的开源存储配置程序和编排程序。通过它，您可以为 Docker 和 Kubernetes 管理的容器化应用程序创建存储卷。</block>
@@ -4447,9 +4436,7 @@ SMB</block>
   <block id="188811e4b8b33253d84403cd9a1fcfa9" category="list-text">对于使用PV-NAS经济型驱动程序配置的ONTAP、不支持只读克隆。</block>
   <block id="18554a6310d1d501f5fdbbbc7a0cd7c6" category="summary">Trident使Kubnetes用户能够在创建卷后对其进行扩展。查找有关扩展iSCSI、FC和NFS卷所需配置的信息。</block>
   <block id="1dea918d41199b513b961287c6579f4f" category="section-title">展开 FC 卷</block>
-  <block id="213524ddd0b0daf2a171ee47c3596e00" category="paragraph">您可以使用CSI配置程序扩展FC持久卷(PV)。</block>
   <block id="7ff05a6f045c4cd794027d9a80f2ee93" category="admonition">驱动程序支持FC卷扩展<block ref="73a3350a1b91aeb6e2836fdf5975672c" prefix=" " category="inline-code"></block>、并且需要Kubernetes 1.16及更高版本。</block>
-  <block id="7e60a488a5dff73b203319b9ad63006e" category="paragraph">将PV连接到POD以调整大小。调整FC PV大小有两种情形：</block>
   <block id="82ffd98bd5aacd62bc72d8aca0f53528" category="paragraph">使用驱动程序创建的每个卷<block ref="8321592ce24c8a122ecf26a63cfca407" prefix=" " category="inline-code"></block>都是ONTAP集群上的一个FlexVol volume。使用驱动程序导入FlexVol卷的<block ref="8321592ce24c8a122ecf26a63cfca407" prefix=" " category="inline-code"></block>工作原理相同。可以将ONTAP集群上已存在的FlexVol卷作为PVC导入<block ref="8321592ce24c8a122ecf26a63cfca407" prefix=" " category="inline-code"></block>。同样、FlexGroup vols也可以作为PVC导入<block ref="844e84da8e822b4a33c4d8188da97937" prefix=" " category="inline-code"></block>。</block>
   <block id="76f6a2d1bd679fa4c1b485fed91cd412" category="paragraph">对于受管卷，Trident会将FlexVol volume重命名为格式，并将FlexVol volume中的LUN重命名<block ref="b1a57c8f543d163276a264ab84f98485" prefix=" " category="inline-code"></block>为<block ref="1793051c27c3288cfb3a1c86e4e41b41" prefix=" " category="inline-code"></block>。</block>
   <block id="4e0dca66d693b4377c93d787e9d5176a" category="paragraph">以下示例将导入<block ref="9c263b72b293041bdc16e8711bb55a99" prefix=" " category="inline-code"></block>后端上的FlexVol volume<block ref="5461c7e570fd7b4318a37f0dceb291c1" prefix=" " category="inline-code"></block>：</block>
@@ -4621,7 +4608,6 @@ SMB</block>
   <block id="67ed8fb72dc668ae9c7c1114df8f02ed" category="paragraph">请参见<block ref="ee9d56c9130a1d3814c95b35eb7c82a4" category="inline-link-macro-rx"></block>有关配置FC和FC-NVMe SAN主机的详细信息、。</block>
   <block id="1b9fede0aad66dda6d8b01b66280fff4" category="paragraph">*注意事项*：* OpenShift和KubeVirt环境支持基于FC的SCSI。* Docker不支持基于FC的SCSI。* iSCSI自我修复不适用于基于FC的SCSI。</block>
   <block id="5e6c49c79d451ce5d17472c430c69454" category="admonition">确保<block ref="dd5ff67ba72768d33f75e645aa2b8e56" prefix=" " category="inline-code"></block>包含<block ref="2a81b35478c9ccb4f9392dcc40edb8e6" prefix=" " category="inline-code"></block>在下<block ref="a4a918a45181164207929d52aec36aec" prefix=" " category="inline-code"></block>。</block>
-  <block id="ce3d3f85c4d1d4dd7826863d9428b4e5" category="admonition">要获得有关Trident的帮助、请使用创建支持包<block ref="1d41e2024c69110ad6054ffc785ca8e0" prefix=" " category="inline-code"></block>并将其发送给NetApp支持部门。</block>
   <block id="8ef3114bf1395e8f04d7b3404982499e" category="list-text">您可以将NVE加密标志设置为<block ref="9d4568c009d203ab10e33ea9953a0264" prefix=" " category="inline-code"></block>、以创建启用了NAE的卷。</block>
   <block id="351e2b20bd9ea864b69cd832f3a4a5df" category="list-text">如果未在后端启用NAE、则在Trident中配置的任何卷都将启用NVE、除非在后端配置中NVE加密标志设置为<block ref="68934a3e9455fa72420237eb05902327" prefix=" " category="inline-code"></block>(默认值)。</block>
   <block id="a346cffc17b34fc56f3020d8b33d30c3" category="paragraph">创建存储类和PVC后、您可以将PV挂载到Pod。本节列出了将PV连接到POD的示例命令和配置。</block>
@@ -4730,9 +4716,6 @@ SMB</block>
   <block id="e26bc895e5bb00237e35bd08e101a228" category="inline-link-macro">25.06</block>
   <block id="e388180fa8946253a28286d92fcbc393" category="cell">2028年6月</block>
   <block id="61a3094d46fa14bffb9067eeb8d3405a" category="paragraph"><block ref="61a3094d46fa14bffb9067eeb8d3405a" category="inline-link-macro-rx"></block></block>
-  <block id="843e8c92f2887fa83e4564f86e6a7ca0" category="list-text">您可以直接升级到已安装版本的四个版本窗口中的任何目标版本。例如、您可以直接从24.06 (或任何24.06 DOT版本)升级到25.06。</block>
-  <block id="96643a0b653f3484db440bd905d8e591" category="list-text">首次从23.07升级到24.06。</block>
-  <block id="0d5f6bd4062e1e564fa83bfc5eb6a64c" category="list-text">然后从24.06升级到25.06。</block>
   <block id="bc08c4a5eed12311fe8187fb000dd58a" category="paragraph">有关 Amazon S3 策略的更多信息，请参阅<block ref="61017e44ea21b481e69f04f8ac510768" category="inline-link-rx"></block> 。</block>
   <block id="b4d332d25d8164d8387707934254781d" category="admonition">当两者<block ref="a25777d0a6883efb33950a7cd7a8f9b9" prefix=" " category="inline-code"></block>和<block ref="2021b5ec814a388ca04af6c6d6c2d16f" prefix=" " category="inline-code"></block>被使用， <block ref="a25777d0a6883efb33950a7cd7a8f9b9" prefix=" " category="inline-code"></block>首先运行，然后<block ref="2021b5ec814a388ca04af6c6d6c2d16f" prefix=" " category="inline-code"></block>应用于结果资源。</block>
   <block id="13001655f60b86601d45076ffb7e8cb4" category="list-text">*spec.snapshotRef*：（可选）：用作备份源的快照的名称。如果不提供此参数、则会创建和备份临时快照。</block>
@@ -4749,7 +4732,6 @@ SMB</block>
   <block id="39741179a069c04c2421056e0f2b56fa" category="list-text">*NetApp Trident 和 SVM*：对等远程 SVM 必须可供目标集群上的 NetApp Trident 使用。</block>
   <block id="961ce5b35a999d2dc3f7e386f74eb614" category="list-text">对于 qtree 卷，支持从备份还原到其他命名空间或原始命名空间。但是，对于 qtree 卷，不支持从快照还原到其他命名空间或原始命名空间。</block>
   <block id="ffbfa7c1456b1cb991affd8a76d54fd1" category="section-title">支持的注释</block>
-  <block id="738d4e5947ef1239f584cd47619cf356" category="paragraph">本节列出了系统中支持配置各种行为的注解。如果用户未明确设置注解，系统将使用默认值。</block>
   <block id="f49fa3f76b2a4fcdf04dff369d417d84" category="cell">protected.trident.netapp.io/data-mover-timeout-sec</block>
   <block id="a666ad37acca2b6a0ee400d7b2acf088" category="cell">允许数据移动设备操作停止的最长时间（以秒为单位）。</block>
   <block id="3b2f6f0bb673ee02e8aafe624e2e971f" category="cell">protected.trident.netapp.io/kopia-content-cache-size-limit-mb</block>
@@ -4939,7 +4921,6 @@ SMB</block>
   <block id="a9d0225032890b6fff6306b9c33e2cc9" category="paragraph">对于快照预留 = 50% 且 PVC 请求 = 5 GiB 的情况，总卷大小为 5/.5 = 10 GiB，可用大小为 5 GiB，这正是用户在 PVC 请求中请求的大小。 <block ref="0c5606ed319753bb2d86a485f23c8f6d" prefix=" " category="inline-code"></block>命令应显示与此示例类似的结果：</block>
   <block id="d3b60a0dd59d810307a1e694f1de96a1" category="paragraph">1.1 是Trident为容纳 LUN 元数据而额外添加到FlexVol 的10%。对于<block ref="bb0d75280f9b683f2f1f0767fd0aff9b" prefix=" " category="inline-code"></block> = 5%，PVC 请求 = 5 GiB，则总卷大小为 5.79 GiB，可用大小为 5.5 GiB。 <block ref="0c5606ed319753bb2d86a485f23c8f6d" prefix=" " category="inline-code"></block>命令应显示与此示例类似的结果：</block>
   <block id="d16fccbbd08210b8ff7b8b31329268bb" category="paragraph">Trident应该为该 PVC 创建一个 20 MiB 的 NFS PV：</block>
-  <block id="59dd268b21bd1a23faa29555b52ba22b" category="paragraph">要将新创建的 20 MiB PV 调整为 1 GiB，请编辑 PVC 并设置<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block>至 1 GiB：</block>
   <block id="55b94ed9b78fb336b981481557e7d219" category="list-text">2025年4月15日： <block ref="1d74efb61b1c97b9032a1222a24185b1" category="inline-link-macro-rx"></block></block>
   <block id="38873c8c72328929e064d07375c3bb64" category="inline-link-macro">利用Trident 25.02 的光纤通道协议实现 Kubernetes 上的持久存储</block>
   <block id="c6fc47f295f8e48564562b41d6234e74" category="list-text">2025年4月14日： <block ref="519219109d85923b9dfc4c314bbb8b20" category="inline-link-macro-rx"></block></block>
@@ -7160,7 +7141,6 @@ SMB</block>
   <block id="14fe2dc18691747a0ce34e9929c5a464" category="cell"><block ref="b71bcb2d135e2c3fa6c7a88d497eee8f" prefix="" category="inline-code"></block></block>
   <block id="86e57af81bafddcb331261111ac0b6b9" category="cell">当设置为<block ref="b326b5062b2f0e69046810717534cb09" prefix=" " category="inline-code"></block>时，Trident 在安装期间不会设置 AutoSupport 容器。</block>
   <block id="dda5eb1d16595e6e6d937f36381290f3" category="cell">当 LIF 被添加、删除或分配新地址时，刷新已发布卷的 NVMe 数据 LIF。适用于<block ref="73a3350a1b91aeb6e2836fdf5975672c" prefix=" " category="inline-code"></block>（含<block ref="6fa083b88d05083e680071073d06c3af" prefix=" " category="inline-code"></block>）（在统一 ONTAP 上）以及 ASA r2 上的 NVMe/TCP。有关更多信息，请参见<block ref="c26bd4d86123dbe8351c5209119a525d" category="inline-link-macro-rx"></block>。</block>
-  <block id="013b56bb43775c1ceaaf87e9402b2504" category="list-text">使用<block ref="0562418e6d9a76d0dd22b2f186a2203d" prefix=" " category="inline-code"></block>并指定部署的名称，如下例所示，其中<block ref="bf95af789f4b6210afc885039612f492" prefix=" " category="inline-code"></block>是您要安装的 Trident 版本。</block>
   <block id="278d9d230dcfeb45ee3c4783847e18de" category="cell">在 AKS 集群上使用托管标识或云标识时设置为<block ref="71d36c46e340ad9137b2691e267f5ecd" prefix=" " category="inline-code"></block>，在 EKS 集群上使用云标识时设置为<block ref="907695ffaef2806fea589c7d8d044679" prefix=" " category="inline-code"></block>，或者在 GKE 上使用云标识或在 OpenShift 上使用 Workload Identity Federation 时设置为<block ref="9856712fdf7563a4074fc130ed9f0755" prefix=" " category="inline-code"></block>。</block>
   <block id="e81ecd091587a4f80435e35034de4c79" category="cell">在 AKS 集群上使用云标识时，设置为工作负载标识（"azure.workload.identity/client-id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx"）。在 EKS 集群上使用云标识时，设置为 AWS IAM 角色（"'eks.amazonaws.com/role-arn: arn:aws:iam::123456:role/trident-role'"）。在 GKE 上使用云标识时，设置为 GKE 云标识注释。请勿为 OpenShift Workload Identity Federation 设置。</block>
   <block id="5d364d18687ce595719924909aebfc6c" category="list-text">Trident 26.10 支持 Kubernetes 1.37。在升级 Kubernetes 之前升级 Trident。</block>
@@ -7845,7 +7825,6 @@ SMB</block>
   <block id="2eddef7fd1a1cf579f2ec533a848aba2" category="cell"><block ref="461bb9ff58156120103535333e397d4d" prefix="" category="inline-code"></block></block>
   <block id="cbddac19987b107acefb48e2ce2db278" category="paragraph">在 Trident 开始拆分在快照删除期间使快照保持忙碌状态的克隆之前等待的秒数。默认值为<block ref="641bed6f12f5f0033edd3827deec6759" prefix=" " category="inline-code"></block>秒（24 小时）。在默认值或更高值时，当 ONTAP 返回“snapshot busy”错误时，Trident 会应用指数退避，从 5 分钟开始，上限为 1 小时；在间隔内的重试不会调用 ONTAP。低于<block ref="641bed6f12f5f0033edd3827deec6759" prefix=" " category="inline-code"></block>时，Trident 会在每次 CSI 重试时调用 ONTAP，并且不使用退避。</block>
   <block id="29e633dce834853b95ae280907bbed41" category="paragraph"><block ref="641bed6f12f5f0033edd3827deec6759" prefix="" category="inline-code"></block></block>
-  <block id="d54bd90dec2c3c82867734c8844b5d6d" category="paragraph">Kubernetes 操作超时，以整数秒为单位指定。</block>
   <block id="8f6c08227a11c89c47d71368ee8be24b" category="paragraph">启用并发 Trident 控制器操作，以提高吞吐量。</block>
   <block id="aed942e952c7872e31878ac732d5dbef" category="admonition">在 Trident 安装期间或更新现有部署时，必须显式启用此选项。</block>
   <block id="24de1f904ec330ef9230dc8e03d30dca" category="paragraph">有关支持的驱动程序的更多信息，请参见链接：https://docs.netapp.com/us-en/trident/trident-use/controller-scalability.html#controller-scalability[Controller Scalability documentation]。</block>
@@ -7854,7 +7833,6 @@ SMB</block>
   <block id="48dacced6ec94c5cb4d6937f05d93ba8" category="paragraph">要启用并发，请在现有<block ref="084d5d41838f6b2d8b0c1f1176d66d01" prefix=" " category="inline-code"></block>部分下添加<block ref="a4e7c85b25780d3405c35482fbcee8c3" prefix=" " category="inline-code"></block>：</block>
   <block id="0919404c158a119162b6d17412099e85" category="list-text">如果您需要修复升级后发现的错误、依赖问题或升级不成功或未完成的错误，则应卸载 Trident 并使用该版本的特定说明重新安装早期版本。这是_降级_到早期版本的唯一建议方法。</block>
   <block id="6cb6457c77d43e645e6ad531fd87c3e7" category="admonition">要从使用命名空间作用域运算符（版本 20.07 至 20.10）安装的 Trident 进行升级，请使用已安装 Trident 版本的升级说明。</block>
-  <block id="c6e5aff4c5e70680da18857e52172127" category="list-text">如果您要从四发布窗口之外的版本进行升级，请执行多步骤升级。使用您要升级的早期版本的升级说明，升级到符合四版本窗口的最新版本。例如，如果您运行的是 23.07 并希望升级到 25.06：</block>
   <block id="2e70b47949012cf02943c8e4a0aee0bf" category="list-text">如果您要从四发布窗口之外的版本进行升级，请执行多步骤升级。使用您要升级的早期版本的升级说明，升级到符合四版本窗口的最新版本。例如，如果您运行的是 24.10 并希望升级到 26.10：</block>
   <block id="a5f3bd6ab015dbbb8b7d917312c67e5d" category="paragraph">NetApp 正在不断改进和增强其产品和服务。以下是 Trident 中的一些最新功能。</block>
   <block id="7866a1b570218718d3d6e2c2edf7aa5e" category="paragraph">客户端私钥的 Base64 编码值。用于基于证书的身份验证。</block>
@@ -7976,4 +7954,45 @@ SMB</block>
   <block id="218923f962c1d160875eb55c800d18ba" category="section-title">使用 PVC 注释导入 ONTAP SAN-economy LUN</block>
   <block id="334d000dc94e16d53ae2983ca6fd0ff8" category="paragraph">以下示例从指定后端的<block ref="41361edb1bb9713c3a0529b6996688f1" prefix=" " category="inline-code"></block> FlexVol 导入<block ref="859e69a01b8dff2dba90af84cecd3a5c" prefix=" " category="inline-code"></block> LUN。由于 PVC 不包含<block ref="cc636a9cad634dcc341d49da1bb224db" prefix=" " category="inline-code"></block>注释，Trident 将管理导入的卷。</block>
   <block id="ee12ef1423e789c89626c613fb0a6772" category="admonition"><block ref="3016c12c1db45f14c80c9c1731b9c26a" prefix=" " category="inline-code"></block> 后端一次导入一个 LUN。当 Trident 导入托管 LUN 时，它会重命名 FlexVol。从同一个 FlexVol 导入其他 LUN 时，请使用新的 FlexVol 名称。</block>
+  <block id="e3853a01624db41456bd0d20ac029e1e" category="paragraph">如需获取 Trident 的帮助，请通过运行<block ref="1d41e2024c69110ad6054ffc785ca8e0" prefix=" " category="inline-code"></block>创建支持包。开启支持案例时，请附上该支持包，或将其提供给您的 NetApp 支持代表。要开启案例，请联系 <block ref="2e71e7d789b531664ff64122fb0c323d" category="inline-link-macro-rx"></block>。</block>
+  <block id="2898a59919459d264ccd7cd66c699f4f" category="paragraph">Kubernetes 操作的超时时间，指定为整数秒。输入<block ref="045117b0e0a11a242b9765e79cbf113f" prefix=" " category="inline-code"></block> 表示 180 秒；请勿使用持续时间后缀，例如<block ref="cf36558335d94a39e06be4e9bd7ab70b" prefix=" " category="inline-code"></block>。</block>
+  <block id="b9e04aa99e3d662a60c85afebe4588dc" category="list-text">使用<block ref="0562418e6d9a76d0dd22b2f186a2203d" prefix=" " category="inline-code"></block>并指定部署的名称。以下示例使用适用于 Trident 26.10 的 Helm chart 版本<block ref="bf95af789f4b6210afc885039612f492" prefix=" " category="inline-code"></block>。</block>
+  <block id="0c88a96610796f4a9b7e74fa60434ec2" category="paragraph">例如，要更改<block ref="ad42f6697b035b7580e4fef93be20b4d" prefix=" " category="inline-code"></block>的默认值，请使用适用于 Trident 26.10 的 Helm chart 版本<block ref="bf95af789f4b6210afc885039612f492" prefix=" " category="inline-code"></block>运行以下命令：</block>
+  <block id="9ee7eea7ad5c89cac6b9bd2cf9711ddf" category="admonition">如果在<block ref="ae61bf6af1a7406b62c72a4bef1ab62d" prefix=" " category="inline-code"></block> CR 中配置<block ref="d5276bb17ae062102e883a18454c2f1b" prefix=" " category="inline-code"></block>，请指定整数秒数（例如，<block ref="045117b0e0a11a242b9765e79cbf113f" prefix=" " category="inline-code"></block>）。请勿附加持续时间后缀（例如<block ref="03c7c0ace395d80182db07ae2c30f034" prefix=" " category="inline-code"></block> <block ref="cf36558335d94a39e06be4e9bd7ab70b" prefix="(" category="inline-code"></block>无效）。</block>
+  <block id="66b7087cc8691d92fc58cda98a7f75b6" category="list-text">您可以直接升级到安装版本的三个版本窗口内的任何目标版本。例如，您可以直接从 25.10（或任何 25.10 点版本）升级到 26.06。</block>
+  <block id="85cf54475bb8c64cf7418fc4d409c8c0" category="list-text">如果您要从三个版本窗口之外的版本进行升级，请执行多步骤升级。请使用您要从中升级的早期版本的升级说明，升级到符合三个版本窗口的最新版本。例如，如果您正在运行 25.06 并希望升级到 26.10：</block>
+  <block id="08e339b333ccb1c3bb53b80a9f95a265" category="list-text">首次从 25.06 升级到 26.02。</block>
+  <block id="e71e91f195e2ecedc9854fd5a828f443" category="list-text">然后从 26.02 升级到 26.10。</block>
+  <block id="6452c12a18051a928c7955ecc9cc7406" category="list-text">您可以在还原自定义资源上使用批注来控制资源删除以及还原哪些命名空间批注或标签。有关详细信息和支持的自定义资源，请参阅 <block ref="92af4bc759c3fdfca6e14a84fafbcf44" category="inline-link-macro-rx"></block>。</block>
+  <block id="ba97fdba4e8bdd2d63b3a1f33eb51cd2" category="paragraph">本节列出了用于在系统中配置各种行为的受支持注释。在适用的自定义资源上的<block ref="0337ebb34667e2fe7ee1336ae9a555dc" prefix=" " category="inline-code"></block>下添加它们。如果未显式设置注释，系统将使用默认值。</block>
+  <block id="b0f9bb9f5751623af851b3b9ab515e98" category="cell">protect.trident.netapp.io/delete-exclusion-list-add</block>
+  <block id="d8598e7522d98ea375021efd52bfe391" category="cell">除了内置的排除项之外，还要从 ResourceDelete 中排除（即防止被删除）的逗号分隔<block ref="e7015d0d1740d2219248de6534d8e04f" prefix=" " category="inline-code"></block>条目。对于核心 API 类型，请使用<block ref="d626102cfc2416a570fc0dc582a9b771" prefix=" " category="inline-code"></block>或<block ref="14915b2b044ae53864ba8903c6d4fcee" prefix=" " category="inline-code"></block>。适用于<block ref="8335eeb034bbdc1953ae02fa79fffe9c" prefix=" " category="inline-code"></block>、<block ref="4815cacfe7ceb6ce6f1e1d0fe6b98209" prefix=" " category="inline-code"></block>、<block ref="10293d24075203727a4f221c5cc9c400" prefix=" " category="inline-code"></block>、<block ref="4f14bbd82d13550201f3de4370db1acb" prefix=" " category="inline-code"></block>和<block ref="6b1dc04322703df582f18e066bfdf41c" prefix=" " category="inline-code"></block>。</block>
+  <block id="d8d884e5db7a9839f996665c93cc2ae2" category="cell">protect.trident.netapp.io/delete-exclusion-list-remove</block>
+  <block id="9ccbc04a92e5f592379bfa8717c6bdce" category="cell">要从 ResourceDelete 排除列表中删除的以逗号分隔<block ref="e7015d0d1740d2219248de6534d8e04f" prefix=" " category="inline-code"></block>的条目，允许删除这些类型。例如，<block ref="7005c19a38c99bbdb339f56b45f15fec" prefix=" " category="inline-code"></block>。对于核心 API 类型，请使用<block ref="d626102cfc2416a570fc0dc582a9b771" prefix=" " category="inline-code"></block>或<block ref="14915b2b044ae53864ba8903c6d4fcee" prefix=" " category="inline-code"></block>。适用于<block ref="8335eeb034bbdc1953ae02fa79fffe9c" prefix=" " category="inline-code"></block>、<block ref="4815cacfe7ceb6ce6f1e1d0fe6b98209" prefix=" " category="inline-code"></block>、<block ref="10293d24075203727a4f221c5cc9c400" prefix=" " category="inline-code"></block>、<block ref="4f14bbd82d13550201f3de4370db1acb" prefix=" " category="inline-code"></block>和<block ref="6b1dc04322703df582f18e066bfdf41c" prefix=" " category="inline-code"></block>。</block>
+  <block id="8874677fb0b498ce9e7ed40560869937" category="cell">protect.trident.netapp.io/restore-namespace-annotations-exclusion-add</block>
+  <block id="6d5300d267f3a5dc6317a00c0165e3bb" category="cell">要在还原期间排除从存档中复制的以逗号分隔的命名空间注释键。适用于<block ref="ec2a2895b09b6030ec8cc1b3c43ddc4d" prefix=" " category="inline-code"></block>、<block ref="3071e8455eddce5336df044508153fa3" prefix=" " category="inline-code"></block>、<block ref="8335eeb034bbdc1953ae02fa79fffe9c" prefix=" " category="inline-code"></block>、<block ref="4815cacfe7ceb6ce6f1e1d0fe6b98209" prefix=" " category="inline-code"></block>、<block ref="10293d24075203727a4f221c5cc9c400" prefix=" " category="inline-code"></block>和<block ref="6b1dc04322703df582f18e066bfdf41c" prefix=" " category="inline-code"></block>。</block>
+  <block id="3b4753cf5e2fbf86ccdf2b4390ccfe6c" category="cell">protect.trident.netapp.io/restore-namespace-annotations-exclusion-remove</block>
+  <block id="00a14484b34a85e6c348254d91678521" category="cell">要还原的以逗号分隔的命名空间注解键，即使它们原本会被排除。适用于<block ref="ec2a2895b09b6030ec8cc1b3c43ddc4d" prefix=" " category="inline-code"></block>、<block ref="3071e8455eddce5336df044508153fa3" prefix=" " category="inline-code"></block>、<block ref="8335eeb034bbdc1953ae02fa79fffe9c" prefix=" " category="inline-code"></block>、<block ref="4815cacfe7ceb6ce6f1e1d0fe6b98209" prefix=" " category="inline-code"></block>、<block ref="10293d24075203727a4f221c5cc9c400" prefix=" " category="inline-code"></block>和<block ref="6b1dc04322703df582f18e066bfdf41c" prefix=" " category="inline-code"></block>。</block>
+  <block id="aee44df87e81ae0abb5342e25712c0bc" category="cell">protect.trident.netapp.io/restore-skip-all-namespace-annotations</block>
+  <block id="a49606c8be0bebd75580cb7fdea0cb7a" category="cell">设置为<block ref="ebc576222020c2a2ae2fc769169f1d2a" prefix=" " category="inline-code"></block>可在还原期间跳过从存档复制所有命名空间注释。适用于<block ref="ec2a2895b09b6030ec8cc1b3c43ddc4d" prefix=" " category="inline-code"></block>、<block ref="3071e8455eddce5336df044508153fa3" prefix=" " category="inline-code"></block>、<block ref="8335eeb034bbdc1953ae02fa79fffe9c" prefix=" " category="inline-code"></block>、<block ref="4815cacfe7ceb6ce6f1e1d0fe6b98209" prefix=" " category="inline-code"></block>、<block ref="10293d24075203727a4f221c5cc9c400" prefix=" " category="inline-code"></block>和<block ref="6b1dc04322703df582f18e066bfdf41c" prefix=" " category="inline-code"></block>。</block>
+  <block id="34f24efcc021a810bfb50c26a3d8f979" category="cell">protect.trident.netapp.io/restore-skip-all-namespace-labels</block>
+  <block id="447de89d111fb7b50414a55a4fd73ddb" category="cell">设置为<block ref="ebc576222020c2a2ae2fc769169f1d2a" prefix=" " category="inline-code"></block>以在还原期间跳过从存档中复制所有命名空间标签。适用于<block ref="ec2a2895b09b6030ec8cc1b3c43ddc4d" prefix=" " category="inline-code"></block>、<block ref="3071e8455eddce5336df044508153fa3" prefix=" " category="inline-code"></block>、<block ref="8335eeb034bbdc1953ae02fa79fffe9c" prefix=" " category="inline-code"></block>、<block ref="4815cacfe7ceb6ce6f1e1d0fe6b98209" prefix=" " category="inline-code"></block>、<block ref="10293d24075203727a4f221c5cc9c400" prefix=" " category="inline-code"></block>和<block ref="6b1dc04322703df582f18e066bfdf41c" prefix=" " category="inline-code"></block>。</block>
+  <block id="a5bbed2d375072c2b1c0781cd0a55d56" category="admonition">您可以在 <block ref="6b1dc04322703df582f18e066bfdf41c" prefix=" " category="inline-code"></block> 上使用注释来控制在复制操作期间还原的 ResourceDelete 排除项和命名空间元数据。有关详细信息，请参阅 <block ref="254cc6dbcb2faf851ac4ff8ecbd78e45" category="inline-link-macro-rx"></block>。</block>
+  <block id="75678374d1526ab8709c14ff908d3331" category="cell">池通告此媒体类型；<block ref="f7befc67e4b1ddf3a03d496537760671" prefix=" " category="inline-code"></block> 表示 HDD 和 SSD</block>
+  <block id="57eab75751ec3024ce7e0dd02fffa925" category="cell">用于筛选符合条件的池的可选介质类型</block>
+  <block id="b1ec9388a52c3f7c23298ddae196642b" category="paragraph">该<block ref="62933a2951ef01f4eafd9bdf4d3cd2f0" prefix=" " category="inline-code"></block>属性是可选的，包括对于 NAS 驱动程序。指定后，除了其他请求的属性外，它还会按介质类型筛选池。如果没有池匹配所有请求的属性，则 Trident 无法配置卷。除非需要按介质类型筛选池，否则请省略<block ref="62933a2951ef01f4eafd9bdf4d3cd2f0" prefix=" " category="inline-code"></block>。</block>
+  <block id="d3d0281f2bae1bf3d8652de9b07e7a09" category="paragraph">此<block ref="da3f7f170e13df7f56e057fc4226aa85" category="inline-link-rx"></block> 将 Trident 标识为预配器，并指定 Trident 应如何预配卷。</block>
+  <block id="d563ca6f592744469934999ee70f8381" category="paragraph">该 <block ref="62933a2951ef01f4eafd9bdf4d3cd2f0" prefix=" " category="inline-code"></block> 参数是可选的，包括对于 NAS 驱动程序。指定后，它会将存储池筛选为通告所请求媒体类型（<block ref="dfdf2b9d5b3a77a55769b11d8a0396fe" prefix="(" category="inline-code"></block>、<block ref="f7befc67e4b1ddf3a03d496537760671" prefix=" " category="inline-code"></block> 或 <block ref="d4576b3b305e1df6f8ef4517ec2f9615" prefix=" " category="inline-code"></block>）的存储池。存储池还必须符合其他 StorageClass 要求。如果没有存储池符合所有要求，则 Trident 无法配置卷。除非您需要按媒体类型筛选存储池，否则请省略 <block ref="62933a2951ef01f4eafd9bdf4d3cd2f0" prefix=" " category="inline-code"></block>。</block>
+  <block id="acfad559a4cb060b1945f57e74247999" category="paragraph">以下示例未指定<block ref="62933a2951ef01f4eafd9bdf4d3cd2f0" prefix=" " category="inline-code"></block>：</block>
+  <block id="a01d9ed47e39ff28c6634249c0f4d7be" category="paragraph">您可以通过增加请求的存储大小来扩展 iSCSI PersistentVolumeClaim （PVC）。然后，Kubernetes 和 CSI 预配器会扩展绑定的持久卷（PV）及其后备存储。</block>
+  <block id="a9656f4484309bb0107bab24ce21c1b7" category="paragraph">将 PVC 连接到 pod。扩展 iSCSI 卷时有两种情况：</block>
+  <block id="f59b98409cfedcdd8bcdf654c4f0b99d" category="section-title">步骤 4：扩展 PVC</block>
+  <block id="461913a21eb591d584dc1b9d623c5aec" category="paragraph">要将 PVC 从 1Gi 扩展到 2Gi，请编辑 PVC 并将<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block>更新为<block ref="0fc41e9a5f24e7deaebffd9fd277bf3e" prefix=" " category="inline-code"></block>。</block>
+  <block id="504a259d296b25b238064a549c54997f" category="paragraph">您可以通过增加请求的存储大小来扩展 FC PersistentVolumeClaim（PVC）。然后，Kubernetes 和 CSI 预配器会扩展绑定的持久卷（PV）及其后备存储。</block>
+  <block id="ccd09f96d05b89c109653a1460094711" category="paragraph">将 PVC 连接到 Pod。扩展 FC 卷时有两种情况：</block>
+  <block id="7163069654191f032d985170af09405f" category="paragraph">要扩展 NFS PVC，管理员首先需要配置存储类以允许卷扩展，方法是将<block ref="6add71a247c8f4513060920be14857bc" prefix=" " category="inline-code"></block>字段设置为<block ref="b326b5062b2f0e69046810717534cb09" prefix=" " category="inline-code"></block>：</block>
+  <block id="5f879ae005ebc0a228ba3aa4286897c9" category="section-title">步骤 3：扩展 PVC</block>
+  <block id="eaae9d7fbb5cf5596f8f4c6888d4107b" category="paragraph">要将新创建的 20 MiB PVC 扩展到 1 GiB，请编辑 PVC 并将<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block>设置为<block ref="a8b5be68fb4198e14dac774ac7a15245" prefix=" " category="inline-code"></block>：</block>
+  <block id="84fdaed8acf710e65d17ed9222d1cd23" category="admonition">如需 Trident 方面的帮助，请运行<block ref="1d41e2024c69110ad6054ffc785ca8e0" prefix=" " category="inline-code"></block>创建支持包。将该支持包附加到您的支持案例中，或将其提供给您的 NetApp 支持代表。要开启案例，请联系 <block ref="2e71e7d789b531664ff64122fb0c323d" category="inline-link-macro-rx"></block>。</block>
+  <block id="19e01c608dc83c4f2383225028d58d5a" category="paragraph">要在 Helm 安装后完全移除 Trident 及其 CRD：</block>
 </blocks>

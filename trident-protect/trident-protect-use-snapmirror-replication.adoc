@@ -103,6 +103,9 @@ NOTE: 执行恢复或故障转移操作时，任何命名空间注释和标签�
 
 |===
 
+NOTE: 您可以在  `AppMirrorRelationship` 上使用注释来控制在复制操作期间还原的 ResourceDelete 排除项和命名空间元数据。有关详细信息，请参阅 link:trident-protect-restore-settings.html#supported-annotations["支持的注释"]。
+
+
 NOTE: 您可以配置Trident Protect 在数据保护操作期间冻结和解冻文件系统。link:trident-protect-requirements.html#protecting-data-with-kubevirt-vms["了解更多关于使用Trident Protect 配置文件系统冻结的信息"]。
 
 

@@ -54,7 +54,7 @@ summary: 您可以使用Helm部署Trident操作员并安装Trident。此过程�
 ----
 helm repo add netapp-trident https://netapp.github.io/trident-helm-chart
 ----
-. 使用 `helm install`并指定部署的名称，如下例所示，其中 `100.2610.0`是您要安装的 Trident 版本。
+. 使用 `helm install`并指定部署的名称。以下示例使用适用于 Trident 26.10 的 Helm chart 版本 `100.2610.0`。
 +
 [listing]
 ----
@@ -89,7 +89,7 @@ NOTE: 如果已为Trident创建命名空间、则`-create-namespace`参数不会
 在命令行上指定覆盖。
 
 |===
-例如，要更改 `debug`的默认值，请运行以下命令，其中 `100.2610.0`是您要安装的 Trident 版本：
+例如，要更改 `debug`的默认值，请使用适用于 Trident 26.10 的 Helm chart 版本 `100.2610.0`运行以下命令：
 
 [listing]
 ----

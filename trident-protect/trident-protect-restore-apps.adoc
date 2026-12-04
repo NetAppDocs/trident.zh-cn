@@ -21,6 +21,7 @@ summary: 您可以使用Trident Protect 从快照或备份中恢复您的应用�
 * 还原应用程序时、为该应用程序配置的所有执行挂钩都会随该应用程序还原。如果存在还原后执行挂钩、则它会在还原操作中自动运行。
 * 对于 qtree 卷，支持从备份还原到其他命名空间或原始命名空间。但是，对于 qtree 卷，不支持从快照还原到其他命名空间或原始命名空间。
 * 您可以使用高级设置来自定义恢复操作。欲了解更多信息，请参阅 link:../trident-protect/trident-protect-restore-settings.html["使用高级Trident Protect 恢复设置"]。
+* 您可以在还原自定义资源上使用批注来控制资源删除以及还原哪些命名空间批注或标签。有关详细信息和支持的自定义资源，请参阅 link:../trident-protect/trident-protect-restore-settings.html#supported-annotations["支持的注释"]。
 * 要从存档还原特定 KubeVirt 虚拟机 (VM) 而不还原所有命名空间资源，请使用还原 CR 上的 `includedVirtualMachines`字段。有关支持的 CR、字段引用和 YAML 示例，请参阅 link:trident-protect-kubevirt-vms.html["使用 Trident Protect 保护 KubeVirt 虚拟机"]。
 
 

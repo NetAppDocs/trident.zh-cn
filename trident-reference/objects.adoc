@@ -171,7 +171,7 @@ volumeBindingMode: Immediate
 | 属性 | Type | 值 | 优惠 | 请求 | 支持 
 
 
-| 介质^1^ | string | HDD ，混合， SSD | Pool 包含此类型的介质；混合表示两者 | 指定的介质类型 | ontap-nas ， ontap-nas-economy. ontap-nas-flexgroup ， ontap-san ， solidfire-san 
+| 介质^1^ | string | HDD ，混合， SSD | 池通告此媒体类型； `hybrid` 表示 HDD 和 SSD | 用于筛选符合条件的池的可选介质类型 | ontap-nas ， ontap-nas-economy. ontap-nas-flexgroup ， ontap-san ， solidfire-san 
 
 
 | 配置类型 | string | 精简，厚 | Pool 支持此配置方法 | 指定的配置方法 | Thick：All ONTAP ；Thin：All ONTAP & solidfire-san 
@@ -196,6 +196,8 @@ ontap-nas、ontap-nas-economy、ontap-nas-flexgroup、ontap-san、solidfire-san�
 ^1^ ： ONTAP Select 系统不支持
 
 在大多数情况下，请求的值直接影响配置；例如，请求厚配置会导致卷配置较厚。但是， Element 存储池会使用其提供的 IOPS 最小值和最大值来设置 QoS 值，而不是请求的值。在这种情况下，请求的值仅用于选择存储池。
+
+该 `media`属性是可选的，包括对于 NAS 驱动程序。指定后，除了其他请求的属性外，它还会按介质类型筛选池。如果没有池匹配所有请求的属性，则 Trident 无法配置卷。除非需要按介质类型筛选池，否则请省略 `media`。
 
 理想情况下，您可以单独使用 `attributes` 来为满足特定类需求所需的存储质量建模。Trident 会自动发现并选择与您指定的 `属性` 的 _all_ 匹配的存储池。
 

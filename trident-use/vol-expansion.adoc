@@ -19,7 +19,7 @@ Trident为 Kubernetes 用户提供了在创建卷后扩展卷的能力。查找�
 [[expand-an-iscsi-volume]]
 == 展开 iSCSI 卷
 
-您可以使用 CSI 配置程序扩展 iSCSI 永久性卷（ PV ）。
+您可以通过增加请求的存储大小来扩展 iSCSI PersistentVolumeClaim （PVC）。然后，Kubernetes 和 CSI 预配器会扩展绑定的持久卷（PV）及其后备存储。
 
 
 NOTE: iSCSI 卷扩展受 `ontap-san` ， `ontap-san-economy` ， `solidfire-san` 驱动程序支持，需要 Kubernetes 1.16 及更高版本。
@@ -90,7 +90,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === 第 3 步：定义连接 PVC 的 POD
 
-将PV连接到POD以调整大小。调整 iSCSI PV 大小时，有两种情况：
+将 PVC 连接到 pod。扩展 iSCSI 卷时有两种情况：
 
 * 如果PV连接到Pod、则Trident会扩展存储后端的卷、重新扫描设备并重新设置文件系统大小。
 * 尝试调整未连接PV的大小时、Trident会扩展存储后端的卷。将 PVC 绑定到 Pod 后， Trident 会重新扫描设备并调整文件系统大小。然后， Kubernetes 会在扩展操作成功完成后更新 PVC 大小。
@@ -122,10 +122,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== 第 4 步：展开 PV
+[[step-4-expand-the-pvc]]
+=== 步骤 4：扩展 PVC
 
-要将已创建的 PV 从 1Gi 调整为 2Gi ，请编辑 PVC 定义并将 `sPec.resources.requests.storage` 更新为 2Gi 。
+要将 PVC 从 1Gi 扩展到 2Gi，请编辑 PVC 并将 `spec.resources.requests.storage`更新为 `2Gi`。
 
 [listing]
 ----
@@ -187,7 +187,7 @@ tridentctl get volumes -n trident
 [[expand-an-fc-volume]]
 == 展开 FC 卷
 
-您可以使用CSI配置程序扩展FC持久卷(PV)。
+您可以通过增加请求的存储大小来扩展 FC PersistentVolumeClaim（PVC）。然后，Kubernetes 和 CSI 预配器会扩展绑定的持久卷（PV）及其后备存储。
 
 
 NOTE: 驱动程序支持FC卷扩展 `ontap-san`、并且需要Kubernetes 1.16及更高版本。
@@ -258,7 +258,7 @@ pvc-8a814d62-bd58-4253-b0d1-82f2885db671   1Gi        RWO            Delete     
 [[step-3-define-a-pod-that-attaches-the-pvc]]
 === 第 3 步：定义连接 PVC 的 POD
 
-将PV连接到POD以调整大小。调整FC PV大小有两种情形：
+将 PVC 连接到 Pod。扩展 FC 卷时有两种情况：
 
 * 如果PV连接到Pod、则Trident会扩展存储后端的卷、重新扫描设备并重新设置文件系统大小。
 * 尝试调整未连接PV的大小时、Trident会扩展存储后端的卷。将 PVC 绑定到 Pod 后， Trident 会重新扫描设备并调整文件系统大小。然后， Kubernetes 会在扩展操作成功完成后更新 PVC 大小。
@@ -290,10 +290,10 @@ Mounted By:    ubuntu-pod
 ----
 
 
-[[step-4-expand-the-pv]]
-=== 第 4 步：展开 PV
+[[step-4-expand-the-pvc]]
+=== 步骤 4：扩展 PVC
 
-要将已创建的 PV 从 1Gi 调整为 2Gi ，请编辑 PVC 定义并将 `sPec.resources.requests.storage` 更新为 2Gi 。
+要将 PVC 从 1Gi 扩展到 2Gi，请编辑 PVC 并将 `spec.resources.requests.storage`更新为 `2Gi`。
 
 [listing]
 ----
@@ -362,7 +362,7 @@ Trident支持为已配置的 NFS PV 扩展容量。 `ontap-nas` ， `ontap-nas-e
 [[step-1-configure-the-storageclass-to-support-volume-expansion]]
 === 第 1 步：配置 StorageClass 以支持卷扩展
 
-要调整 NFS PV 的大小，管理员首先需要将 `allowVolumeExpansion` 字段设置为 `true` 来配置存储类以允许卷扩展：
+要扩展 NFS PVC，管理员首先需要配置存储类以允许卷扩展，方法是将 `allowVolumeExpansion`字段设置为 `true`：
 
 [listing]
 ----
@@ -418,10 +418,10 @@ pvc-08f3d561-b199-11e9-8d9f-5254004dfdb7   20Mi       RWO            Delete     
 ----
 
 
-[[step-3-expand-the-pv]]
-=== 第 3 步：展开 PV
+[[step-3-expand-the-pvc]]
+=== 步骤 3：扩展 PVC
 
-要将新创建的 20 MiB PV 调整为 1 GiB，请编辑 PVC 并设置 `spec.resources.requests.storage`至 1 GiB：
+要将新创建的 20 MiB PVC 扩展到 1 GiB，请编辑 PVC 并将 `spec.resources.requests.storage`设置为 `1Gi`：
 
 [listing]
 ----

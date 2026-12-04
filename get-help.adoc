@@ -111,7 +111,7 @@ link:https://docs.netapp.com/us-en/trident-2304/index.html["23.04."^]
 [[netapp-technical-support]]
 == NetApp技术支持
 
-要获得有关Trident的帮助，请使用创建支持包 `tridentctl logs -a -n trident`并将其发送到 `NetApp Support <Getting Help>`。
+如需获取 Trident 的帮助，请通过运行 `tridentctl logs -a -n trident`创建支持包。开启支持案例时，请附上该支持包，或将其提供给您的 NetApp 支持代表。要开启案例，请联系 link:https://www.netapp.com/company/contact-us/support/["NetApp 支持"^]。
 
 
 

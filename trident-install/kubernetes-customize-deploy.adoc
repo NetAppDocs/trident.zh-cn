@@ -76,7 +76,7 @@ WARNING: `spec.namespace`在中指定 `TridentOrchestrator`以表示安装Triden
 
 
 | `k8sTimeout`  a| 
-Kubernetes 操作超时，以整数秒为单位指定。
+Kubernetes 操作的超时时间，指定为整数秒。输入 `180` 表示 180 秒；请勿使用持续时间后缀，例如 `180s`。
 
 
 NOTE: 这 `k8sTimeout`参数仅适用于Trident安装。

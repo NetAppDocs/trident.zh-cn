@@ -21,6 +21,9 @@ summary: 如果使用 Red Hat OpenShift，则可以从社区操作员、基于 H
 IMPORTANT: 请勿在卸载过程中删除 `TridentOrchestrator`自定义资源 (CR)。 `TridentOrchestrator` CR 保留您的后端和存储类配置，这是在安装认证操作员后所需的配置。
 
 
+NOTE: 如果在 `TridentOrchestrator` CR 中配置 `k8sTimeout`，请指定整数秒数（例如， `180`）。请勿附加持续时间后缀（例如 `s` (`180s`无效）。
+
+
 
 [[switch-from-the-community-operator]]
 == 从社区运营商切换
