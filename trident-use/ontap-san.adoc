@@ -101,11 +101,21 @@ Rox和rwx在文件系统卷模式下不可用。
 `xfs` ， `ext3` ， `ext4`
 
 |===
+
+
+[[choosing-between-ontap-san-and-ontap-san-economy]]
+== 在 `ontap-san`和 `ontap-san-economy`之间进行选择
+
+ `ontap-san` 驱动程序为每个 PVC 创建一个专用的 FlexVol volume 和一个 LUN。 `ontap-san-economy` 驱动程序则将每个 PVC 创建为共享 FlexVol volume 池中的一个 LUN。 `lunsPerFlexvol` 后端选项控制 Trident 在每个 FlexVol 中放置的 LUN 的最大数量；默认值为 100，可以设置为 50 到 200。
+
+由于多个 PVC 使用 `ontap-san-economy`共享每个 FlexVol，因此此驱动程序可以支持比为每个 PVC 创建一个 ONTAP 卷的环境更多的 PVC。这就是“持久卷使用计数高于支持的 ONTAP 卷限制”的意思：请求的 PVC 数量将超过 FlexVol 卷的 ONTAP 限制，而不是存储容量或 ONTAP 限制本身增加。经济型池仍然使用 FlexVol 卷和 LUN，并受各自的 ONTAP 限制。
+
+当预期的 PVC 数量使得每个 PVC 拥有专用的 FlexVol 变得不切实际，并且 iSCSI 满足您的要求时，请选择 `ontap-san-economy`。当您需要 FC 或 NVMe/TCP，或者当您需要每个 PVC 具有专用的 FlexVol 时，请使用 `ontap-san`。由于 FlexVol 级别的设置和操作适用于共享 FlexVol 中的所有 LUN，因此在选择 economy 驱动程序之前，请查看link:../trident-reco/integrate-trident.html["Trident 与 Kubernetes 的集成"]中的功能差异和限制。
+
 [WARNING]
 ====
-* 使用 ... `ontap-san-economy` 只有当永久性卷使用量计数预期高于时、才会显示此值 link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["支持的ONTAP卷限制"^]。
-* 使用 ... `ontap-nas-economy` 只有当永久性卷使用量计数预期高于时、才会显示此值 link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["支持的ONTAP卷限制"^] 和 `ontap-san-economy` 无法使用驱动程序。
-* 请勿使用 `ontap-nas-economy` 预测数据保护、灾难恢复或移动性的需求。
+* 仅在 PVC 数量预计超过支持的 ONTAP 卷限制且 iSCSI 满足您的要求时，才使用 `ontap-san-economy`。请参阅上述说明和link:https://docs.netapp.com/us-en/ontap/volumes/storage-limits-reference.html["支持的ONTAP卷限制"^]。
+* 如果您预计需要数据保护、灾难恢复或移动性，请勿使用 `ontap-nas-economy`。
 *  `ontap-san` 和  `ontap-san-economy` 支持 ONTAP 卷自动调整大小。ONTAP NAS 驱动程序不支持此功能。有关详细信息和限制，请参见 link:ontap-autosize.html["配置 ONTAP 卷自动调整大小"]。
 
 

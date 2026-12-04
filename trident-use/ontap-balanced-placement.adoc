@@ -57,7 +57,7 @@ summary: Trident 支持 ONTAP 平衡放置，当 Trident 在 ONTAP 后端上配�
 | Unified ONTAP（AFF、FAS、ASA） | `false` | 除非您启用均衡放置，否则 Trident 会自动选择聚合。 
 
 
-| NetApp AFX（ONTAP 9.19.1 或更高版本） | `true` | 均衡放置为必填项。将 `useBalancedPlacement`设置为 `false`会导致后端验证失败。 
+| NetApp AFX（ONTAP 9.19.1 或更高版本） | `true` | 均衡放置为必填项。将 `useBalancedPlacement`设置为 `"false"`会导致后端验证失败。 
 
 
 | NetApp AFX（早于 ONTAP 9.19.1） | `false` | 平衡放置不可用。 
@@ -72,7 +72,7 @@ summary: Trident 支持 ONTAP 平衡放置，当 Trident 在 ONTAP 后端上配�
 | 参数 | Description | Default 
 
 
-| `useBalancedPlacement` | 将新卷的聚合选择委托给 ONTAP。在后端配置的根目录或单个虚拟池上设置此选项。 | `false`; `true` 适用于 ONTAP 9.19.1 或更高版本的 AFX 
+| `useBalancedPlacement` | 将新卷的聚合选择委托给 ONTAP。在后端配置的根目录或各个虚拟池上，将此选项设置为字符串 `"true"`。 | `"false"`; `"true"` 适用于 ONTAP 9.19.1 或更高版本的 AFX 
 |===
 
 
@@ -105,7 +105,7 @@ dataLIF: 10.0.0.2
 svm: trident_svm
 username: cluster-admin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 以下示例使用 `TridentBackendConfig`实现平衡放置：
 
@@ -121,7 +121,7 @@ spec:
   backendName: nas-balanced-placement
   managementLIF: 10.0.0.1
   svm: trident_svm
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
   credentials:
     name: backend-tbc-ontap-nas-secret
 ----
@@ -140,7 +140,7 @@ password: <password>
 storage:
 - labels:
     performance: gold
-  useBalancedPlacement: true
+  useBalancedPlacement: "true"
 - labels:
     performance: bronze
 ----
@@ -156,14 +156,14 @@ storage:
 | 配置 | 结果 
 
 
-| `useBalancedPlacement: true` 早于 9.19.1 的 ONTAP | 验证失败。升级到 ONTAP 9.19.1 或更高版本。 
+| `useBalancedPlacement: "true"` 早于 9.19.1 的 ONTAP | 验证失败。升级到 ONTAP 9.19.1 或更高版本。 
 
 
-| `useBalancedPlacement: true` 在后端使用 ZAPI | 验证失败。配置后端以使用 REST。 
+| `useBalancedPlacement: "true"` 在后端使用 ZAPI | 验证失败。配置后端以使用 REST。 
 
 
-| `useBalancedPlacement: true` 结合特定聚合 | 验证失败。删除聚合配置或禁用平衡放置。 
+| `useBalancedPlacement: "true"` 结合特定聚合 | 验证失败。删除聚合配置或禁用平衡放置。 
 
 
-| `useBalancedPlacement: false` 在使用 ONTAP 9.19.1 或更高版本的 AFX 上 | 验证失败。ONTAP 9.19.1 或更高版本上的 AFX 需要平衡放置。 
+| `useBalancedPlacement: "false"` 在使用 ONTAP 9.19.1 或更高版本的 AFX 上 | 验证失败。ONTAP 9.19.1 或更高版本上的 AFX 需要平衡放置。 
 |===

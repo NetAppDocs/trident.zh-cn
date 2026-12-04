@@ -447,7 +447,7 @@ Make sure to remove the DP mode or put the volume online before importing the vo
 [[can-i-set-up-snapmirror-for-volumes-through-trident]]
 === 是否可以通过Trident为卷设置SnapMirror？
 
-目前，必须使用 ONTAP 命令行界面或 OnCommand 系统管理器在外部设置 SnapMirror 。
+是的。Trident 可以使用 `TridentMirrorRelationship`资源创建和管理卷级 SnapMirror 关系。有关支持的驱动程序和设置说明，请参见link:trident-use/vol-volume-replicate.html["使用SnapMirror复制卷"]。必须在 Trident 外部使用 ONTAP 配置 SVM 级 SnapMirror 复制。
 
 
 

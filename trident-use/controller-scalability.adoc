@@ -55,6 +55,8 @@ Trident 通过提高多个存储驱动程序之间的并发性来提升控制器
 * `solidfire-san`
 
 
+对 `ontap-nas-economy`和 `ontap-san-economy`的并发支持在 Trident 26.02 中作为技术预览版引入，并在 Trident 26.06 中正式发布。在 Trident 26.10 中，两个驱动程序均支持 GA 级别的并发。使用<<enable-controller-scalability,启用控制器可扩展性>>中描述的全局 `enableConcurrency`选项启用此功能；没有单独的每个驱动程序设置。
+
 [NOTE]
 ====
 The `google-cloud-netapp-volumes` 和 `google-cloud-netapp-volumes-san`驱动程序不同。Trident 仅支持 `google-cloud-netapp-volumes`。请勿在后端配置或示例中使用 `google-cloud-netapp-volumes-san`。

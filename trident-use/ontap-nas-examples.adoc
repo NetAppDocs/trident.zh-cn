@@ -66,7 +66,7 @@ NOTE: 仅适用于NetApp AFX 系统 `ontap-nas`已支持。
 | `autosExportCIDR` | 用于筛选KubeNet节点IP的CIDR列表(启用时)。 `autoExportPolicy`使用 `autoExportPolicy`和 `autoExportCIDRs`选项、Trident可以自动管理导出策略。 | ["0.0.0.0/0、"：：：/0"]` 
 
 
-| `标签` | 要应用于卷的一组任意 JSON 格式的标签 | "" 
+| `标签` | 要应用于 ONTAP 存储系统上的卷的任意 JSON 格式标签集。这些是存储卷标签，而不是 PersistentVolume （PV） 上的 Kubernetes 标签。 | "" 
 
 
 | `客户端证书` | 客户端证书的 Base64 编码值。用于基于证书的身份验证 | "" 
@@ -100,19 +100,19 @@ NOTE: 当聚合在 SVM 中更新时，它会通过轮询 SVM 自动在 Trident �
 
 *请勿指定用于 AFX 存储系统。*
 
-*当 `useBalancedPlacement`设置为 `true`时，请勿指定。*
+*当 `useBalancedPlacement`设置为 `"true"`时，请勿指定。*
  a| 
 ""
 
 
 
 | `useBalancedPlacement`  a| 
-将新卷的聚合选择委托给 ONTAP [Boolean]。需要 ONTAP 9.19.1 或更高版本，并将 `useREST`设置为 `true`。不能与 `aggregate`结合使用。
+将新卷的聚合选择委托给 ONTAP。设置为字符串 `"true"`以启用。需要 ONTAP 9.19.1 或更高版本，且将 `useREST`设置为 `true`。不能与 `aggregate`结合使用。
 
 有关要求和示例，请参见 link:ontap-balanced-placement.html["使用 ONTAP 后端的均衡放置"]。
 
-*如果指定，对于 ONTAP 9.19.1 或更高版本上的 AFX 存储系统，始终设置为 `true`。*
-| `false`； `true` 适用于 ONTAP 9.19.1 或更高版本上的 AFF 存储系统 
+*如果指定，对于 ONTAP 9.19.1 或更高版本上的 AFX 存储系统，始终设置为 `"true"`。*
+| `"false"`； `"true"` 适用于 ONTAP 9.19.1 或更高版本上的 AFF 存储系统 
 
 
 | `limitAggregateUsage` | 如果使用率超过此百分比，则配置失败。*不适用于Amazon FSx for ONTAP*。*请勿指定用于 AFX 存储系统。* | "" （默认情况下不强制实施） 
@@ -403,7 +403,7 @@ dataLIF: 10.0.0.2
 svm: svm_nfs
 username: vsadmin
 password: password
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .IPv6地址示例

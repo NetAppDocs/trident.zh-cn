@@ -68,7 +68,7 @@ NOTE: 如果您使用的是"vsadmin"凭据、 `managementLIF`则必须是SVM的�
 | `chapInitiatorSecret` | CHAP 启动程序密钥。如果为 `useCHAP=true` ，则为必需项 | "" 
 
 
-| `标签` | 要应用于卷的一组任意 JSON 格式的标签 | "" 
+| `标签` | 要应用于 ONTAP 存储系统上的卷的任意 JSON 格式标签集。这些是存储卷标签，而不是 PersistentVolume （PV） 上的 Kubernetes 标签。 | "" 
 
 
 | `chapTargetInitiatorSecret` | CHAP 目标启动程序密钥。如果为 `useCHAP=true` ，则为必需项 | "" 
@@ -109,17 +109,17 @@ NOTE: 当聚合在 SVM 中更新时，它会通过轮询 SVM 自动在 Trident �
 
 *不要指定 ASA r2 系统*。
 
-*当 `useBalancedPlacement`设置为 `true`时，请勿指定。*
+*当 `useBalancedPlacement`设置为 `"true"`时，请勿指定。*
  a| 
 ""
 
 
 
 | `useBalancedPlacement`  a| 
-将新卷的聚合选择委托给 ONTAP [Boolean]。需要 ONTAP 9.19.1 或更高版本，并将 `useREST`设置为 `true`。不能与 `aggregate`结合使用。
+将新卷的聚合选择委托给 ONTAP。设置为字符串 `"true"`以启用。需要 ONTAP 9.19.1 或更高版本，且将 `useREST`设置为 `true`。不能与 `aggregate`结合使用。
 
 有关要求和示例，请参见 link:ontap-balanced-placement.html["使用 ONTAP 后端的均衡放置"]。
-| `false` 
+| `"false"` 
 
 
 | `limitAggregateUsage` | 如果使用量超过此百分比，则配置失败。如果您使用的是Amazon FSx for NetApp ONTAP后端，请勿指定 `limitAggregateUsage`。提供的和 `vsadmin`不包含使用Trident检索聚合使用情况并对其进行限制所需的 `fsxadmin`权限。*不要指定 ASA r2 系统*。 | "" （默认情况下不强制实施） 
@@ -435,7 +435,7 @@ managementLIF: 10.0.0.1
 svm: svm_iscsi
 username: vsadmin
 password: <password>
-useBalancedPlacement: true
+useBalancedPlacement: "true"
 ----
 ====
 .NVMe/TCP示例
