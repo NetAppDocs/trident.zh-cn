@@ -13,7 +13,6 @@
   <block id="1fdf61a8f946268990d8e15dd9069a6d" category="paragraph"><block ref="eca39b018af81e7b5c8e71b5b4aa3790" category="inline-link-rx"></block> 通过保证性能并简化存储占用空间，使存储管理员能够整合工作负载。Element 与 API 相结合，可实现存储管理各个方面的自动化，可帮助存储管理员事半功倍。</block>
   <block id="7450cfde7058dc5e1f7909d0280fd7ae" category="section-title">Azure NetApp Files</block>
   <block id="5ee08ab883e000ce6b739dbb0b6ff376" category="summary">详细了解 Kubernetes 系统的各个部分。</block>
-  <block id="607ae6360b32f1bd6e559e915d414fab" category="doc">Kubernetes 概念</block>
   <block id="d60f0fff1c23a02458849862f593357e" category="inline-link">Kubernetes 系统</block>
   <block id="a7018a5fd7b610274c7786aa5402e64d" category="paragraph">详细了解的各个部分<block ref="f01a74527fa0343e793eb393c9d4809a" category="inline-link-rx"></block>。</block>
   <block id="7d4fab76513c90b603a722620cde60fe" category="doc">命令行选项</block>
@@ -1008,8 +1007,6 @@
   <block id="1077a1a91a96498c2f56bc630e632eee" category="list-text">固定快照大小计算（ GitHub 问题描述 611 ）。</block>
   <block id="27b76ffa775f907a1fd51f21a669551b" category="list-text">修复了 Trident 操作员在无法访问 Kubernetes API 服务器时停止协调的问题（ GitHub 问题描述 599 ）。</block>
   <block id="c1748037d10cffabb8e95e4ccf77c613" category="section-title">增强功能</block>
-  <block id="1f9e922b6eff6cb06fca1ed9137eed38" category="list-text">为 GCP-CVS 性能卷增加了对 `unixPermissions` 选项的支持。</block>
-  <block id="294b850a76a040c20913e76c2fe6589a" category="list-text">增加了对 GCP 中 600 GiB 到 1 TiB 范围内的扩展优化 CVS 卷的支持。</block>
   <block id="0333eb54465646b87754facff75fdb5f" category="list-text">Kubernetes 相关增强功能：</block>
   <block id="c32aa411caa1ffd0e30a271f5be834d9" category="list-text">增加了对 Kubernetes 1.22 的支持。</block>
   <block id="fa1fd8841173fa7ccde5059fb7c2f903" category="list-text">已启用 Trident 操作员和 Helm 图表以使用 Kubernetes 1.22 （ GitHub 问题描述 628 ）。</block>
@@ -1160,7 +1157,6 @@
   <block id="dd72ade865d731ba8f6a6fc4c8ccd86f" category="list-text">为每个驱动程序实例配置 Docker 卷：</block>
   <block id="8e2044cc9d4e8f515ad4809a68d75465" category="paragraph">例如，对于 NFS ：</block>
   <block id="d39eb6e4299503c5d451d19b9645be42" category="paragraph">例如，对于 iSCSI ：</block>
-  <block id="3a3b7ac2e39541ea05707ccd6eb054d4" category="doc">已知问题和限制</block>
   <block id="8bb35988eac5a841d2af092365f1aa42" category="section-title">将 Trident Docker 卷插件从旧版本升级到 20.10 及更高版本会导致升级失败，并且不会显示此类文件或目录错误。</block>
   <block id="7aebfa1e2291377e040de92d7f7f335f" category="list-title">临时解决策</block>
   <block id="f49f11bc5398ac13e500d16eac424e77" category="list-text">禁用插件。</block>
@@ -1224,7 +1220,6 @@
   <block id="a4233200da50a08b295311036bb03ac1" category="section-title">已弃用</block>
   <block id="de6284c149d2e011da3909f1ef2af627" category="paragraph">Trident REST 接口只能在 127.0.0.1 或 [ ：：： 1 ）地址处侦听和提供服务</block>
   <block id="cdb544a92bee555749f43046d53ef34e" category="admonition">v21.10.0 版本具有一个问题描述，在删除节点并将其重新添加回 Kubernetes 集群时， Trident 控制器可以将其置于 CrashLoopBackOff 状态。此问题描述在 v21.10.1 中得到了修复（ GitHub 问题描述 669 ）。</block>
-  <block id="cd1bf2431d703fd3c62a278b9c812d56" category="list-text">修复了在 GCP CVS 后端导入卷导致导入失败的潜在争用情况。</block>
   <block id="8e1e1dad95de3dc781f25f58483acdf3" category="list-text">修复了一个问题描述，在删除节点并将其重新添加回 Kubernetes 集群时，可能会将 Trident 控制器置于 CrashLoopBackOff 状态（ GitHub 问题描述 669 ）。</block>
   <block id="d7c32cb5ff2be4aaff3a8eaea9d18e0d" category="list-text">修复了在未指定 SVM 名称的情况下不再发现 SVM 的问题描述（ GitHub 问题描述 612 ）。</block>
   <block id="94912f7fb206038e8527957b44dfbf25" category="paragraph">此操作将重新启动所有 Trident Pod ，这可能需要几秒钟的时间。您可以通过观察 `kubectl get pod -n trident` 输出中的 "age" 列来检查此问题。</block>
@@ -1418,7 +1413,6 @@
   <block id="00ea108f36897d9ed3523b970b09e6ea" category="list-text">为ONTAP 驱动程序添加了技术预览自动MetroCluster 切换检测功能。（<block ref="0c9c84232975bfb33d3481050e5ef924" category="inline-link-macro-rx"></block>）</block>
   <block id="0b4fe975279063a2d1790cd061a8b8d1" category="list-text">*。*。*。*。</block>
   <block id="108e9d089b04380952a04c1021cdad80" category="list-text">后端配置不再允许在一个配置中使用多种身份验证类型。</block>
-  <block id="de278730ee66ed696db3f71d20aa30a5" category="list-text">已删除AWS CVS驱动程序(自22.04起已弃用)。</block>
   <block id="16cbbf51150ac75556b3850ff4a5a013" category="list-text">从节点Pod中删除了不必要的SYS_ADMIN功能。</block>
   <block id="9f0be62f4bbebd42af8782e0151af649" category="list-text">将nodeprep减少为简单的主机信息和主动服务发现、以便尽力确认工作节点上是否提供NFS/iSCSI服务。</block>
   <block id="5b6cf869265c13af8566f192b4ab3d2a" category="section-title">文档。</block>
@@ -1751,7 +1745,6 @@
   <block id="80a9d5ab26eec41d6d6967415e991c91" category="list-text">增加了对扩展LUKS加密卷的支持。</block>
   <block id="1e209dc1ac5964d0a9b1f9c2e9f2fc83" category="list-text">Kubernetes：增加了对LUKS加密卷的凭据轮换支持。</block>
   <block id="8ce5e316405255bac435287fc5b61f0e" category="list-text">增加了对使用SMB卷时的NTFS权限的支持。</block>
-  <block id="e67f9f12d1f7c510d94da478c87b7d19" category="list-text">增加了对具有CVS服务级别的GCP卷的存储池的支持。</block>
   <block id="493569102442ea9186ac1061bb527388" category="list-text">增加了在使用ontap-nas-flexgroup存储驱动程序创建FlexGroup时可选使用FlexgroupAggregateList的支持。</block>
   <block id="c26c6c796afe3b5c10e0c830715daf3a" category="list-text">已为所有ONTAP NAS存储驱动程序启用数据LIF更新。</block>
   <block id="56f71deb4744b8ffc7a92bde36d3f4d4" category="list-text">更新了Trident部署和DemonSet命名约定、以反映主机节点操作系统。</block>
@@ -2380,7 +2373,6 @@ SMB</block>
   <block id="302e5f91d375f03821f8fd6340563539" category="list-text">修复了Azure NetApp Files驱动程序无法克隆具有多个导出规则的卷的问题描述问题。</block>
   <block id="1d61f4e1411b6940bc918fb56346f64d" category="list-text">修复了Azure NetApp Files驱动程序、允许重复的资源名称并将操作限制在一个位置。</block>
   <block id="409ee85d2342bf416b29a45a7b9c4e59" category="list-text">增加了对Azure NetApp Files卷"unixPermissions (unixPermissions)"选项的支持。（<block ref="b2ee1a79cce917ad1d60b3bec442914a" category="inline-link-macro-rx"></block>）</block>
-  <block id="9f65455ce006fe56e7588e4e14f1edb8" category="paragraph">可以为模拟服务类设计虚拟池。使用适用于 Azure NetApp Files 的云卷服务的虚拟池实施，让我们来了解一下如何设置不同的服务类。使用多个标签配置Azure NetApp Files后端、以表示不同的性能级别。设置<block ref="28277e44c5db61612accdf326d137e96" prefix=" " category="inline-code"></block> 添加适当的性能级别、并在每个标签下添加其他所需的方面。现在、创建可映射到不同虚拟池的不同Kubernetes存储类。使用<block ref="bed471c4a88e25ac9a7e4a7b980700a8" prefix=" " category="inline-code"></block> 字段中、每个StorageClass都会调用可用于托管卷的虚拟池。</block>
   <block id="42f3b65b98b18c792b7b5534e40d2646" category="section-title">FSx for ONTAP驱动程序详细信息</block>
   <block id="629ac35dda697ad18f8fef7094213871" category="list-text">如果要降级到早期版本的三端到功能、请先运行<block ref="ac8650577d1b744589a6a11b60ac38c7" prefix=" " category="inline-code"></block> 用于删除Trident的命令。下载所需的<block ref="f3d78353f8dac3e49bbefeb5f6a2383b" category="inline-link-rx"></block> 并使用安装<block ref="430bf77bee6c59d385d4194f84c21b16" prefix=" " category="inline-code"></block> 命令：</block>
   <block id="4f5dbc74e3448e08fe0e7bfd62876fc8" category="open-title">Trident 运算符</block>
@@ -7995,4 +7987,18 @@ SMB</block>
   <block id="eaae9d7fbb5cf5596f8f4c6888d4107b" category="paragraph">要将新创建的 20 MiB PVC 扩展到 1 GiB，请编辑 PVC 并将<block ref="02b011e6fe36e26e5f7365ba08bf5a48" prefix=" " category="inline-code"></block>设置为<block ref="a8b5be68fb4198e14dac774ac7a15245" prefix=" " category="inline-code"></block>：</block>
   <block id="84fdaed8acf710e65d17ed9222d1cd23" category="admonition">如需 Trident 方面的帮助，请运行<block ref="1d41e2024c69110ad6054ffc785ca8e0" prefix=" " category="inline-code"></block>创建支持包。将该支持包附加到您的支持案例中，或将其提供给您的 NetApp 支持代表。要开启案例，请联系 <block ref="2e71e7d789b531664ff64122fb0c323d" category="inline-link-macro-rx"></block>。</block>
   <block id="19e01c608dc83c4f2383225028d58d5a" category="paragraph">要在 Helm 安装后完全移除 Trident 及其 CRD：</block>
+  <block id="cc96840dfe950e7ef1b52b17a48baf32" category="doc">适用于 Docker 的 Trident：收集日志</block>
+  <block id="0e44d5d539fb2242a9b7a56a1f1f25f7" category="doc">适用于 Docker 的 Trident：已知问题和限制</block>
+  <block id="eb3bc200466be0f97a892f723cab38d4" category="doc">为 Docker 部署 Trident 的前提条件</block>
+  <block id="70d647785637d5dc21d0e8810c99dc39" category="doc">适用于 Docker 的 Trident：存储配置选项</block>
+  <block id="f3e27f58e5295f365ec1424bcb02d835" category="doc">适用于 Docker 的 Trident：特定于驱动程序的卷选项</block>
+  <block id="89abca78787157d4829fa1d30ec6e36f" category="doc">Trident for Docker：处理卷</block>
+  <block id="68d3b22dd51a9fe57a6831c9334da34a" category="paragraph">可以设计虚拟池来模拟服务类。若要使用 Azure NetApp Files 创建不同的服务类，请使用表示不同性能级别的多个标签配置后端。将<block ref="28277e44c5db61612accdf326d137e96" prefix=" " category="inline-code"></block>方面设置为适当的性能级别，并向每个标签添加任何其他必需的方面。然后创建映射到虚拟池的 Kubernetes StorageClasses。使用<block ref="bed471c4a88e25ac9a7e4a7b980700a8" prefix=" " category="inline-code"></block>字段指定可以托管卷的虚拟池。</block>
+  <block id="7b584790d6823b5f215b483cba85f4d8" category="doc">Trident Kubernetes 概念</block>
+  <block id="606d97cf751af164cfae70d82db71f00" category="doc">Trident 命令行选项</block>
+  <block id="f101109cf3dd9bd34d80873dcd5fcac4" category="list-text">增加了对具有不同服务级别的 Google Cloud 卷的存储池的支持。</block>
+  <block id="7fbd61ff0dc5b023595dc8a4d2ef7436" category="list-text">已删除旧版 AWS 云卷驱动程序（在 22.04 中已弃用）。</block>
+  <block id="5b3fb0e0d0212be4b296a8f6cfdad2f1" category="list-text">修复了可能导致 Google Cloud 存储后端上的卷导入失败的潜在竞争条件。</block>
+  <block id="73b6612465559f0876c62fb15153f7d2" category="list-text">添加了对 Google Cloud 中“性能”服务级别卷 <block ref="c005e78d4bd808038335c32dd84cf7da" prefix=" " category="inline-code"></block> 选项的支持。</block>
+  <block id="9b088daa842268b5f75bc5ec5bfae827" category="list-text">增加了对 Google Cloud 上规模优化卷的支持，范围为 600 GiB 至 1 TiB。</block>
 </blocks>

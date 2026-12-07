@@ -1330,7 +1330,7 @@ IMPORTANT: 现在、在Trident中支持Kubnetes 1.27。在升级Kubernetes之前
 .Trident
 * 在SMS-NAS存储驱动程序中增加了对ONTAP卷的Amazon FSx for NetApp ONTAP支持。
 * 增加了对使用SMB卷时的NTFS权限的支持。
-* 增加了对具有CVS服务级别的GCP卷的存储池的支持。
+* 增加了对具有不同服务级别的 Google Cloud 卷的存储池的支持。
 * 增加了在使用ontap-nas-flexgroup存储驱动程序创建FlexGroup时可选使用FlexgroupAggregateList的支持。
 * 提高了管理多个FlexVol卷时ONTAP -NAS经济型存储驱动程序的性能
 * 已为所有ONTAP NAS存储驱动程序启用数据LIF更新。
@@ -1449,7 +1449,7 @@ IMPORTANT: 现在、在Trident中支持Kubnetes 1.27。在升级Kubernetes之前
 [[removals]]
 === 删除
 
-* 已删除AWS CVS驱动程序(自22.04起已弃用)。
+* 已删除旧版 AWS 云卷驱动程序（在 22.04 中已弃用）。
 * Kubernetes
 +
 ** 从节点Pod中删除了不必要的SYS_ADMIN功能。
@@ -1577,7 +1577,7 @@ WARNING: v21.10.0 版本具有一个问题描述，在删除节点并将其重�
 [[fixes]]
 === 修复
 
-* 修复了在 GCP CVS 后端导入卷导致导入失败的潜在争用情况。
+* 修复了可能导致 Google Cloud 存储后端上的卷导入失败的潜在竞争条件。
 * 修复了一个问题描述，在删除节点并将其重新添加回 Kubernetes 集群时，可能会将 Trident 控制器置于 CrashLoopBackOff 状态（ GitHub 问题描述 669 ）。
 * 修复了在未指定 SVM 名称的情况下不再发现 SVM 的问题描述（ GitHub 问题描述 612 ）。
 
@@ -1613,8 +1613,8 @@ WARNING: v21.10.0 版本具有一个问题描述，在删除节点并将其重�
 [[enhancements]]
 === 增强功能
 
-* 为 GCP-CVS 性能卷增加了对 `unixPermissions` 选项的支持。
-* 增加了对 GCP 中 600 GiB 到 1 TiB 范围内的扩展优化 CVS 卷的支持。
+* 添加了对 Google Cloud 中“性能”服务级别卷  `unixPermissions` 选项的支持。
+* 增加了对 Google Cloud 上规模优化卷的支持，范围为 600 GiB 至 1 TiB。
 * Kubernetes 相关增强功能：
 +
 ** 增加了对 Kubernetes 1.22 的支持。

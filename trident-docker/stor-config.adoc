@@ -4,7 +4,7 @@ permalink: trident-docker/stor-config.html
 keywords: deploy, trident, docker, trident for docker, nfs, iscsi, protocol, nfs protocol, iscsi protocol, configure host, host config, storage config, options, variables, ontap, element, storage pool, service type, service level, cloud volumes 
 summary: 请参见适用于您的Trident配置的配置选项。 
 ---
-= 存储配置选项
+= 适用于 Docker 的 Trident：存储配置选项
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

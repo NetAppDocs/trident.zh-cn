@@ -4,7 +4,7 @@ permalink: trident-docker/collect-logs-docker.html
 keywords: deploy, Trident, trident for docker, docker, logs, binary, managed plugin 
 summary: 您可以收集日志以帮助进行故障排除。收集日志的方法因运行 Docker 插件的方式而异。 
 ---
-= 收集日志
+= 适用于 Docker 的 Trident：收集日志
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

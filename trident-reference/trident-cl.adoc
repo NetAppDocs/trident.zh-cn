@@ -4,7 +4,7 @@ permalink: trident-reference/trident-cl.html
 keywords: command-line, options, logging, kubernetes, docker, ports 
 summary: Trident为Trident流程编排程序提供了多个命令行选项、并可通过特定端口进行通信。 
 ---
-= 命令行选项
+= Trident 命令行选项
 :hardbreaks:
 :allow-uri-read: 
 :icons: font

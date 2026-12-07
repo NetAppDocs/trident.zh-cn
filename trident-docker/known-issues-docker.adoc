@@ -4,7 +4,7 @@ permalink: trident-docker/known-issues-docker.html
 keywords: known issues, trident, trident for docker, docker 
 summary: 查找有关将Trident与Docker结合使用时的已知问题的信息。 
 ---
-= 已知问题和限制
+= 适用于 Docker 的 Trident：已知问题和限制
 :hardbreaks:
 :allow-uri-read: 
 :icons: font
